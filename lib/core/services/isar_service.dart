@@ -1,47 +1,49 @@
-/// Isar数据库服务类
-/// 
-/// 【文件作用】
-/// 提供Isar数据库的单例实例
-/// 负责数据库的初始化、打开和关闭
-/// 
-/// 【使用场景】
-/// - 存储结构化数据（用户信息、设置等）
-/// - 需要复杂查询的数据
-/// - 离线数据存储
-/// - 大量数据的本地缓存
-/// 
-/// 【设计理念】
-/// - 单例模式确保全局只有一个数据库实例
-/// - 懒加载优化启动性能
-/// - 自动管理数据库生命周期
-/// 
-/// 【注意事项】
-/// - 需要先运行 build_runner 生成代码
-/// - 数据模型需要使用 @collection 注解
-/// - 数据库文件存储在应用文档目录
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 初始化（在main.dart中调用）
-/// final isar = await IsarService.instance;
-/// 
-/// // 写入数据
-/// await isar.writeTxn(() async {
-///   await isar.userModels.put(user);
-/// });
-/// 
-/// // 查询数据
-/// final users = await isar.userModels.where().findAll();
-/// 
-/// // 删除数据
-/// await isar.writeTxn(() async {
-///   await isar.userModels.delete(id);
-/// });
-/// ```
-import 'package:isar/isar.dart';
+// Isar数据库服务类
+// 
+// 【文件作用】
+// 提供Isar数据库的单例实例
+// 负责数据库的初始化、打开和关闭
+// 
+// 【使用场景】
+// - 存储结构化数据（用户信息、设置等）
+// - 需要复杂查询的数据
+// - 离线数据存储
+// - 大量数据的本地缓存
+// 
+// 【设计理念】
+// - 单例模式确保全局只有一个数据库实例
+// - 懒加载优化启动性能
+// - 自动管理数据库生命周期
+// 
+// 【注意事项】
+// - 需要先运行 build_runner 生成代码
+// - 数据模型需要使用 @collection 注解
+// - 数据库文件存储在应用文档目录
+// 
+// 【使用示例】
+// ```dart
+// // 初始化（在main.dart中调用）
+// final isar = await IsarService.instance;
+// 
+// // 写入数据
+// await isar.writeTxn(() async {
+//   await isar.userModels.put(user);
+// });
+// 
+// // 查询数据
+// final users = await isar.userModels.where().findAll();
+// 
+// // 删除数据
+// await isar.writeTxn(() async {
+//   await isar.userModels.delete(id);
+// });
+// ```
+import 'package:isar_community/isar.dart';
 import 'package:path_provider/path_provider.dart';
 import '../../data/models/user_model.dart';
 import '../../data/models/app_setting_model.dart';
+import '../../data/models/message_model.dart';
+import '../../data/models/feedback_model.dart';
 
 /// Isar数据库服务类
 /// 
@@ -137,6 +139,14 @@ class IsarService {
         /// 应用设置模型
         /// 存储应用配置信息
         AppSettingModelSchema,
+        
+        /// 消息模型
+        /// 存储系统消息、通知消息等
+        MessageModelSchema,
+        
+        /// 反馈模型
+        /// 存储用户反馈和问题上报
+        FeedbackModelSchema,
         
         /// 添加新模型时，在此添加对应的Schema
         /// 例如：NewModelSchema,

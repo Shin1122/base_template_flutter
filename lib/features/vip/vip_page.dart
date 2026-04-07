@@ -1,40 +1,40 @@
-/// VIP会员页
-/// 
-/// 【文件作用】
-/// VIP会员购买页面
-/// 展示会员套餐和支付入口
-/// 
-/// 【使用场景】
-/// - 用户购买VIP会员
-/// - 查看会员权益
-/// - 选择会员套餐
-/// 
-/// 【设计理念】
-/// - 突出展示会员权益
-/// - 套餐卡片式展示
-/// - 推荐和最划算标签
-/// - 渐变色头部装饰
-/// 
-/// 【架构说明】
-/// - VipController: 管理套餐选择和购买逻辑
-/// - VipPlan: VIP套餐数据模型
-/// - VipPage: 渲染VIP页面UI
-/// 
-/// 【功能模块】
-/// 1. 头部Banner - VIP图标和权益说明
-/// 2. 套餐列表 - 月度/季度/年度套餐
-/// 3. 购买按钮 - 底部固定按钮
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 路由跳转到VIP页
-/// Get.toNamed(Routes.vip);
-/// ```
-/// 
-/// 【注意事项】
-/// - 支付功能为预留接口，需要自行接入
-/// - 套餐价格和时长可根据实际需求调整
-/// - 可以添加更多权益说明
+// VIP会员页
+// 
+// 【文件作用】
+// VIP会员购买页面
+// 展示会员套餐和支付入口
+// 
+// 【使用场景】
+// - 用户购买VIP会员
+// - 查看会员权益
+// - 选择会员套餐
+// 
+// 【设计理念】
+// - 突出展示会员权益
+// - 套餐卡片式展示
+// - 推荐和最划算标签
+// - 渐变色头部装饰
+// 
+// 【架构说明】
+// - VipController: 管理套餐选择和购买逻辑
+// - VipPlan: VIP套餐数据模型
+// - VipPage: 渲染VIP页面UI
+// 
+// 【功能模块】
+// 1. 头部Banner - VIP图标和权益说明
+// 2. 套餐列表 - 月度/季度/年度套餐
+// 3. 购买按钮 - 底部固定按钮
+// 
+// 【使用示例】
+// ```dart
+// // 路由跳转到VIP页
+// Get.toNamed(Routes.vip);
+// ```
+// 
+// 【注意事项】
+// - 支付功能为预留接口，需要自行接入
+// - 套餐价格和时长可根据实际需求调整
+// - 可以添加更多权益说明
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/utils/extensions.dart';
@@ -351,7 +351,7 @@ class VipPage extends GetView<VipController> {
                       borderRadius: BorderRadius.circular(12),
                       boxShadow: [
                         BoxShadow(
-                          color: const Color(0xFF6366F1).withOpacity(0.3),
+                          color: const Color(0xFF6366F1).withValues(alpha: 0.3),
                           blurRadius: 12,
                           offset: const Offset(0, 4),
                         ),
@@ -432,7 +432,7 @@ class VipPage extends GetView<VipController> {
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 10,
               offset: const Offset(0, 2),
             ),

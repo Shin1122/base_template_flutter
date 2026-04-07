@@ -1,7 +1,7 @@
-/// 主题控制器
-/// 
-/// 管理应用主题状态，支持亮色/暗色主题切换
-/// 使用GetX的状态管理
+// 主题控制器
+// 
+// 管理应用主题状态，支持亮色/暗色主题切换
+// 使用GetX的状态管理
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'theme_data.dart';

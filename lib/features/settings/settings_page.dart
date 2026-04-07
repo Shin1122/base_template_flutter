@@ -1,44 +1,44 @@
-/// 设置页
-/// 
-/// 【文件作用】
-/// 应用设置功能页面
-/// 提供用户自定义应用行为和外观的入口
-/// 
-/// 【使用场景】
-/// - 切换深色/浅色主题
-/// - 管理通知设置
-/// - 选择应用语言
-/// - 查看关于信息
-/// - 清除应用缓存
-/// 
-/// 【设计理念】
-/// - 分组卡片式布局
-/// - 设置项分类清晰
-/// - 开关类设置使用Switch
-/// - 选择类设置使用底部弹窗
-/// 
-/// 【架构说明】
-/// - SettingsController: 管理设置状态和操作
-/// - SettingsPage: 渲染设置页UI
-/// 
-/// 【功能模块】
-/// 1. 外观设置 - 深色模式
-/// 2. 通知设置 - 消息通知
-/// 3. 其他设置 - 语言、关于、清除缓存
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 作为Tab页面使用
-/// const SettingsPage()
-/// 
-/// // 路由跳转
-/// Get.toNamed(Routes.settings);
-/// ```
-/// 
-/// 【注意事项】
-/// - 设置会自动保存到本地数据库
-/// - 主题切换会立即生效
-/// - 清除缓存需要用户确认
+// 设置页
+// 
+// 【文件作用】
+// 应用设置功能页面
+// 提供用户自定义应用行为和外观的入口
+// 
+// 【使用场景】
+// - 切换深色/浅色主题
+// - 管理通知设置
+// - 选择应用语言
+// - 查看关于信息
+// - 清除应用缓存
+// 
+// 【设计理念】
+// - 分组卡片式布局
+// - 设置项分类清晰
+// - 开关类设置使用Switch
+// - 选择类设置使用底部弹窗
+// 
+// 【架构说明】
+// - SettingsController: 管理设置状态和操作
+// - SettingsPage: 渲染设置页UI
+// 
+// 【功能模块】
+// 1. 外观设置 - 深色模式
+// 2. 通知设置 - 消息通知
+// 3. 其他设置 - 语言、关于、清除缓存
+// 
+// 【使用示例】
+// ```dart
+// // 作为Tab页面使用
+// const SettingsPage()
+// 
+// // 路由跳转
+// Get.toNamed(Routes.settings);
+// ```
+// 
+// 【注意事项】
+// - 设置会自动保存到本地数据库
+// - 主题切换会立即生效
+// - 清除缓存需要用户确认
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/theme/theme_controller.dart';
@@ -439,7 +439,7 @@ class SettingsPage extends GetView<SettingsController> {
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 2),
                     ),
@@ -477,7 +477,7 @@ class SettingsPage extends GetView<SettingsController> {
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 2),
                     ),
@@ -515,7 +515,7 @@ class SettingsPage extends GetView<SettingsController> {
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 2),
                     ),
@@ -596,7 +596,7 @@ class SettingsPage extends GetView<SettingsController> {
             width: 40,
             height: 40,
             decoration: BoxDecoration(
-              color: const Color(0xFF6366F1).withOpacity(0.1),
+              color: const Color(0xFF6366F1).withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(10),
             ),
             child: const Icon(
@@ -632,7 +632,7 @@ class SettingsPage extends GetView<SettingsController> {
           Switch(
             value: value,
             onChanged: onChanged,
-            activeColor: const Color(0xFF6366F1),
+            activeThumbColor: const Color(0xFF6366F1),
           ),
         ],
       ),
@@ -672,7 +672,7 @@ class SettingsPage extends GetView<SettingsController> {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: const Color(0xFF6366F1).withOpacity(0.1),
+                color: const Color(0xFF6366F1).withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(

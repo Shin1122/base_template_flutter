@@ -1,49 +1,49 @@
-/// 引导页/欢迎页
-/// 
-/// 【文件作用】
-/// 首次启动应用时展示的功能介绍页面
-/// 帮助新用户了解应用的核心功能
-/// 
-/// 【使用场景】
-/// - 用户首次安装应用后启动
-/// - 展示应用的主要功能和特性
-/// - 引导用户完成初始设置
-/// 
-/// 【设计理念】
-/// - 采用滑动切换的卡片式设计
-/// - 每页展示一个核心功能
-/// - 支持跳过功能，尊重用户选择
-/// - 完成后自动跳转到登录页
-/// 
-/// 【架构说明】
-/// - OnboardingController: 管理页面状态和跳转逻辑
-/// - OnboardingItem: 引导页内容数据模型
-/// - OnboardingPage: 引导页视图
-/// 
-/// 【页面流程】
-/// ```
-/// 启动应用
-///    ↓
-/// SplashPage (检查是否首次启动)
-///    ↓
-/// OnboardingPage (首次启动)
-///    ├── 第1页: 欢迎使用
-///    ├── 第2页: 功能丰富
-///    ├── 第3页: 开始使用
-///    ↓
-/// LoginPage (完成引导)
-/// ```
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 路由跳转到引导页
-/// Get.offAllNamed(Routes.onboarding);
-/// ```
-/// 
-/// 【注意事项】
-/// - 只在首次启动时显示
-/// - 完成后会标记isFirstLaunch为false
-/// - 支持跳过，直接进入登录页
+// 引导页/欢迎页
+// 
+// 【文件作用】
+// 首次启动应用时展示的功能介绍页面
+// 帮助新用户了解应用的核心功能
+// 
+// 【使用场景】
+// - 用户首次安装应用后启动
+// - 展示应用的主要功能和特性
+// - 引导用户完成初始设置
+// 
+// 【设计理念】
+// - 采用滑动切换的卡片式设计
+// - 每页展示一个核心功能
+// - 支持跳过功能，尊重用户选择
+// - 完成后自动跳转到登录页
+// 
+// 【架构说明】
+// - OnboardingController: 管理页面状态和跳转逻辑
+// - OnboardingItem: 引导页内容数据模型
+// - OnboardingPage: 引导页视图
+// 
+// 【页面流程】
+// ```
+// 启动应用
+//    ↓
+// SplashPage (检查是否首次启动)
+//    ↓
+// OnboardingPage (首次启动)
+//    ├── 第1页: 欢迎使用
+//    ├── 第2页: 功能丰富
+//    ├── 第3页: 开始使用
+//    ↓
+// LoginPage (完成引导)
+// ```
+// 
+// 【使用示例】
+// ```dart
+// // 路由跳转到引导页
+// Get.offAllNamed(Routes.onboarding);
+// ```
+// 
+// 【注意事项】
+// - 只在首次启动时显示
+// - 完成后会标记isFirstLaunch为false
+// - 支持跳过，直接进入登录页
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/constants/routes.dart';
@@ -386,7 +386,7 @@ class OnboardingPage extends GetView<OnboardingController> {
                           borderRadius: BorderRadius.circular(12),
                           boxShadow: [
                             BoxShadow(
-                              color: const Color(0xFF6366F1).withOpacity(0.3),
+                              color: const Color(0xFF6366F1).withValues(alpha: 0.3),
                               blurRadius: 12,
                               offset: const Offset(0, 4),
                             ),
@@ -452,7 +452,7 @@ class OnboardingPage extends GetView<OnboardingController> {
             width: 140,
             height: 140,
             decoration: BoxDecoration(
-              color: item.color.withOpacity(0.1),
+              color: item.color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(32),
             ),
             child: Icon(

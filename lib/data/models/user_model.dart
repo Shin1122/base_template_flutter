@@ -1,36 +1,36 @@
-/// 用户数据模型
-/// 
-/// 【文件作用】
-/// 定义用户信息的数据库模型
-/// 使用Isar数据库进行本地持久化存储
-/// 
-/// 【使用场景】
-/// - 存储用户登录信息
-/// - 保存用户个人资料
-/// - 管理VIP状态
-/// 
-/// 【设计理念】
-/// - 使用Isar的@Collection注解定义数据表
-/// - 支持索引和唯一约束
-/// - 自动生成序列化代码
-/// 
-/// 【注意事项】
-/// - 修改字段后需要重新运行 build_runner
-/// - 命令: flutter pub run build_runner build
-/// - 不要手动修改 .g.dart 文件
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 创建用户
-/// final user = UserModel()
-///   ..username = 'john_doe'
-///   ..email = 'john@example.com'
-///   ..isVip = true;
-/// 
-/// // 保存用户
-/// await userRepository.saveUser(user);
-/// ```
-import 'package:isar/isar.dart';
+// 用户数据模型
+// 
+// 【文件作用】
+// 定义用户信息的数据库模型
+// 使用Isar数据库进行本地持久化存储
+// 
+// 【使用场景】
+// - 存储用户登录信息
+// - 保存用户个人资料
+// - 管理VIP状态
+// 
+// 【设计理念】
+// - 使用Isar的@Collection注解定义数据表
+// - 支持索引和唯一约束
+// - 自动生成序列化代码
+// 
+// 【注意事项】
+// - 修改字段后需要重新运行 build_runner
+// - 命令: flutter pub run build_runner build
+// - 不要手动修改 .g.dart 文件
+// 
+// 【使用示例】
+// ```dart
+// // 创建用户
+// final user = UserModel()
+//   ..username = 'john_doe'
+//   ..email = 'john@example.com'
+//   ..isVip = true;
+// 
+// // 保存用户
+// await userRepository.saveUser(user);
+// ```
+import 'package:isar_community/isar.dart';
 
 /// 自动生成的代码文件
 /// 

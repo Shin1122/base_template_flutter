@@ -1,39 +1,39 @@
-/// Toast配置类
-/// 
-/// 【文件作用】
-/// 封装oktoast库，提供统一的Toast提示样式
-/// 确保iOS和Android平台显示一致
-/// 
-/// 【使用场景】
-/// - 显示操作结果提示
-/// - 显示错误信息
-/// - 显示成功/警告消息
-/// 
-/// 【设计理念】
-/// - 统一Toast样式，保持应用一致性
-/// - 提供便捷的静态方法调用
-/// - 支持自定义样式
-/// 
-/// 【注意事项】
-/// - 需要在MaterialApp外包裹OKToast组件
-/// - Toast显示期间会自动排队
-/// - 可设置显示位置和时长
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 显示普通Toast
-/// OkToastConfig.showToast('操作成功');
-/// 
-/// // 显示自定义Toast
-/// OkToastConfig.showToast(
-///   '保存成功',
-///   duration: Duration(seconds: 3),
-///   position: ToastPosition.center,
-/// );
-/// 
-/// // 关闭所有Toast
-/// OkToastConfig.dismissAllToast();
-/// ```
+// Toast配置类
+// 
+// 【文件作用】
+// 封装oktoast库，提供统一的Toast提示样式
+// 确保iOS和Android平台显示一致
+// 
+// 【使用场景】
+// - 显示操作结果提示
+// - 显示错误信息
+// - 显示成功/警告消息
+// 
+// 【设计理念】
+// - 统一Toast样式，保持应用一致性
+// - 提供便捷的静态方法调用
+// - 支持自定义样式
+// 
+// 【注意事项】
+// - 需要在MaterialApp外包裹OKToast组件
+// - Toast显示期间会自动排队
+// - 可设置显示位置和时长
+// 
+// 【使用示例】
+// ```dart
+// // 显示普通Toast
+// OkToastConfig.showToast('操作成功');
+// 
+// // 显示自定义Toast
+// OkToastConfig.showToast(
+//   '保存成功',
+//   duration: Duration(seconds: 3),
+//   position: ToastPosition.center,
+// );
+// 
+// // 关闭所有Toast
+// OkToastConfig.dismissAllToast();
+// ```
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
 

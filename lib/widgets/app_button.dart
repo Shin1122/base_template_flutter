@@ -1,137 +1,137 @@
-/// 通用按钮组件
-/// 
-/// ## 文件说明
-/// 本文件定义了一个高度可定制的无样式基础按钮组件 [AppButton]。
-/// 该组件不预设任何样式，完全由调用者控制外观，适用于需要自定义样式的场景。
-/// 
-/// ## 设计理念
-/// - **无样式设计**：组件本身不包含任何默认样式，完全依赖外部传入
-/// - **高度可定制**：支持自定义宽度、高度、内边距、外边距、装饰等
-/// - **状态管理**：内置加载状态和禁用状态支持
-/// - **响应式交互**：使用 InkWell 提供水波纹点击效果
-/// 
-/// ## 主要功能
-/// 1. 支持任意 Widget 作为按钮内容
-/// 2. 提供便捷的文字按钮和图标按钮构造函数
-/// 3. 内置加载动画（CircularProgressIndicator）
-/// 4. 支持禁用状态，禁用时自动禁用点击
-/// 5. 完全自定义的装饰样式
-/// 
-/// ## 使用示例
-/// 
-/// ### 基础用法
-/// ```dart
-/// AppButton(
-///   child: Text('点击我'),
-///   onPressed: () {
-///     print('按钮被点击');
-///   },
-///   color: Colors.blue,
-///   borderRadius: BorderRadius.circular(8),
-///   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-/// )
-/// ```
-/// 
-/// ### 文字按钮
-/// ```dart
-/// AppButton.text(
-///   text: '登录',
-///   style: TextStyle(color: Colors.white, fontSize: 16),
-///   onPressed: () => handleLogin(),
-///   color: Colors.blue,
-///   borderRadius: BorderRadius.circular(24),
-///   width: double.infinity,
-///   height: 48,
-/// )
-/// ```
-/// 
-/// ### 图标按钮
-/// ```dart
-/// AppButton.icon(
-///   icon: Icons.add,
-///   iconSize: 24,
-///   iconColor: Colors.white,
-///   onPressed: () => addItem(),
-///   color: Colors.green,
-///   borderRadius: BorderRadius.circular(50),
-///   width: 56,
-///   height: 56,
-/// )
-/// ```
-/// 
-/// ### 加载状态
-/// ```dart
-/// AppButton(
-///   child: Text('提交'),
-///   isLoading: true, // 显示加载动画
-///   onPressed: null, // 加载时自动禁用
-///   color: Colors.blue,
-/// )
-/// ```
-/// 
-/// ### 禁用状态
-/// ```dart
-/// AppButton(
-///   child: Text('下一步'),
-///   isDisabled: !formValid, // 表单验证未通过时禁用
-///   onPressed: () => nextStep(),
-///   color: formValid ? Colors.blue : Colors.grey,
-/// )
-/// ```
-/// 
-/// ### 自定义装饰
-/// ```dart
-/// AppButton(
-///   child: Text('渐变按钮'),
-///   onPressed: () {},
-///   decoration: BoxDecoration(
-///     gradient: LinearGradient(
-///       colors: [Colors.blue, Colors.purple],
-///     ),
-///     borderRadius: BorderRadius.circular(8),
-///     boxShadow: [
-///       BoxShadow(
-///         color: Colors.black26,
-///         blurRadius: 8,
-///         offset: Offset(0, 2),
-///       ),
-///     ],
-///   ),
-/// )
-/// ```
-/// 
-/// ## 配合控制器使用
-/// ```dart
-/// class MyController extends GetxController {
-///   final buttonController = AppButtonController();
-///   
-///   Future<void> submit() async {
-///     await buttonController.executeWithLoading(() async {
-///       // 执行异步操作
-///       await apiService.submit();
-///     });
-///   }
-/// }
-/// 
-/// // 在 UI 中
-/// GetBuilder<MyController>(
-///   builder: (controller) => AppButton(
-///     child: Text('提交'),
-///     isLoading: controller.buttonController.isLoading.value,
-///     onPressed: controller.submit,
-///   ),
-/// )
-/// ```
-/// 
-/// ## 注意事项
-/// - 当 [isLoading] 为 true 时，按钮会自动禁用点击并显示加载动画
-/// - 当 [isDisabled] 为 true 时，按钮仅禁用点击，不显示加载动画
-/// - [decoration] 和 [color]/[borderRadius]/[border] 同时存在时，[decoration] 优先
-/// - 建议配合 [AppButtonController] 管理加载状态
-/// 
-/// ## 相关文件
-/// - [AppTextField]：通用输入框组件
-/// - [AppButtonController]：按钮状态控制器
+// 通用按钮组件
+// 
+// ## 文件说明
+// 本文件定义了一个高度可定制的无样式基础按钮组件 [AppButton]。
+// 该组件不预设任何样式，完全由调用者控制外观，适用于需要自定义样式的场景。
+// 
+// ## 设计理念
+// - **无样式设计**：组件本身不包含任何默认样式，完全依赖外部传入
+// - **高度可定制**：支持自定义宽度、高度、内边距、外边距、装饰等
+// - **状态管理**：内置加载状态和禁用状态支持
+// - **响应式交互**：使用 InkWell 提供水波纹点击效果
+// 
+// ## 主要功能
+// 1. 支持任意 Widget 作为按钮内容
+// 2. 提供便捷的文字按钮和图标按钮构造函数
+// 3. 内置加载动画（CircularProgressIndicator）
+// 4. 支持禁用状态，禁用时自动禁用点击
+// 5. 完全自定义的装饰样式
+// 
+// ## 使用示例
+// 
+// ### 基础用法
+// ```dart
+// AppButton(
+//   child: Text('点击我'),
+//   onPressed: () {
+//     print('按钮被点击');
+//   },
+//   color: Colors.blue,
+//   borderRadius: BorderRadius.circular(8),
+//   padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+// )
+// ```
+// 
+// ### 文字按钮
+// ```dart
+// AppButton.text(
+//   text: '登录',
+//   style: TextStyle(color: Colors.white, fontSize: 16),
+//   onPressed: () => handleLogin(),
+//   color: Colors.blue,
+//   borderRadius: BorderRadius.circular(24),
+//   width: double.infinity,
+//   height: 48,
+// )
+// ```
+// 
+// ### 图标按钮
+// ```dart
+// AppButton.icon(
+//   icon: Icons.add,
+//   iconSize: 24,
+//   iconColor: Colors.white,
+//   onPressed: () => addItem(),
+//   color: Colors.green,
+//   borderRadius: BorderRadius.circular(50),
+//   width: 56,
+//   height: 56,
+// )
+// ```
+// 
+// ### 加载状态
+// ```dart
+// AppButton(
+//   child: Text('提交'),
+//   isLoading: true, // 显示加载动画
+//   onPressed: null, // 加载时自动禁用
+//   color: Colors.blue,
+// )
+// ```
+// 
+// ### 禁用状态
+// ```dart
+// AppButton(
+//   child: Text('下一步'),
+//   isDisabled: !formValid, // 表单验证未通过时禁用
+//   onPressed: () => nextStep(),
+//   color: formValid ? Colors.blue : Colors.grey,
+// )
+// ```
+// 
+// ### 自定义装饰
+// ```dart
+// AppButton(
+//   child: Text('渐变按钮'),
+//   onPressed: () {},
+//   decoration: BoxDecoration(
+//     gradient: LinearGradient(
+//       colors: [Colors.blue, Colors.purple],
+//     ),
+//     borderRadius: BorderRadius.circular(8),
+//     boxShadow: [
+//       BoxShadow(
+//         color: Colors.black26,
+//         blurRadius: 8,
+//         offset: Offset(0, 2),
+//       ),
+//     ],
+//   ),
+// )
+// ```
+// 
+// ## 配合控制器使用
+// ```dart
+// class MyController extends GetxController {
+//   final buttonController = AppButtonController();
+//   
+//   Future<void> submit() async {
+//     await buttonController.executeWithLoading(() async {
+//       // 执行异步操作
+//       await apiService.submit();
+//     });
+//   }
+// }
+// 
+// // 在 UI 中
+// GetBuilder<MyController>(
+//   builder: (controller) => AppButton(
+//     child: Text('提交'),
+//     isLoading: controller.buttonController.isLoading.value,
+//     onPressed: controller.submit,
+//   ),
+// )
+// ```
+// 
+// ## 注意事项
+// - 当 [isLoading] 为 true 时，按钮会自动禁用点击并显示加载动画
+// - 当 [isDisabled] 为 true 时，按钮仅禁用点击，不显示加载动画
+// - [decoration] 和 [color]/[borderRadius]/[border] 同时存在时，[decoration] 优先
+// - 建议配合 [AppButtonController] 管理加载状态
+// 
+// ## 相关文件
+// - [AppTextField]：通用输入框组件
+// - [AppButtonController]：按钮状态控制器
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

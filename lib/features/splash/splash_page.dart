@@ -1,45 +1,45 @@
-/// 启动页/闪屏页
-/// 
-/// 【文件作用】
-/// 应用启动时展示的过渡页面
-/// 负责初始化检查和路由分发
-/// 
-/// 【使用场景】
-/// - 应用冷启动时的第一个页面
-/// - 执行初始化任务
-/// - 判断首次启动状态
-/// - 分发到不同入口页面
-/// 
-/// 【设计理念】
-/// - 简洁的启动画面，展示品牌
-/// - 后台执行初始化任务
-/// - 自动判断跳转目标
-/// - 平滑的过渡动画
-/// 
-/// 【架构说明】
-/// - SplashController: 管理初始化逻辑
-/// - SplashPage: 渲染启动页UI
-/// 
-/// 【页面流程】
-/// ```
-/// SplashPage
-///    ├── 延迟2秒（展示Logo）
-///    ├── 检查首次启动
-///    ↓
-///    ├── 首次启动 → OnboardingPage
-///    └── 非首次启动 → HomePage
-/// ```
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 在main.dart中作为初始路由
-/// initialRoute: Routes.splash
-/// ```
-/// 
-/// 【注意事项】
-/// - 延迟时间可根据实际需求调整
-/// - 初始化任务应尽量快速
-/// - 不要在此页面执行耗时操作
+// 启动页/闪屏页
+// 
+// 【文件作用】
+// 应用启动时展示的过渡页面
+// 负责初始化检查和路由分发
+// 
+// 【使用场景】
+// - 应用冷启动时的第一个页面
+// - 执行初始化任务
+// - 判断首次启动状态
+// - 分发到不同入口页面
+// 
+// 【设计理念】
+// - 简洁的启动画面，展示品牌
+// - 后台执行初始化任务
+// - 自动判断跳转目标
+// - 平滑的过渡动画
+// 
+// 【架构说明】
+// - SplashController: 管理初始化逻辑
+// - SplashPage: 渲染启动页UI
+// 
+// 【页面流程】
+// ```
+// SplashPage
+//    ├── 延迟2秒（展示Logo）
+//    ├── 检查首次启动
+//    ↓
+//    ├── 首次启动 → OnboardingPage
+//    └── 非首次启动 → HomePage
+// ```
+// 
+// 【使用示例】
+// ```dart
+// // 在main.dart中作为初始路由
+// initialRoute: Routes.splash
+// ```
+// 
+// 【注意事项】
+// - 延迟时间可根据实际需求调整
+// - 初始化任务应尽量快速
+// - 不要在此页面执行耗时操作
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/constants/routes.dart';
@@ -209,7 +209,7 @@ class SplashPage extends GetView<SplashController> {
                 borderRadius: BorderRadius.circular(24),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.black.withOpacity(0.1),
+                    color: Colors.black.withValues(alpha: 0.1),
                     blurRadius: 20,
                     offset: const Offset(0, 10),
                   ),

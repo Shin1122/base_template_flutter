@@ -1,39 +1,39 @@
-/// 网络请求服务类
-/// 
-/// 【文件作用】
-/// 基于Dio封装的网络请求服务
-/// 提供统一的请求拦截、错误处理和日志记录
-/// 
-/// 【使用场景】
-/// - 发起HTTP请求（GET、POST、PUT、DELETE等）
-/// - 处理API响应
-/// - 统一错误处理
-/// - 请求日志记录
-/// 
-/// 【设计理念】
-/// - 单例模式确保全局只有一个Dio实例
-/// - 拦截器统一处理请求/响应/错误
-/// - 支持请求超时配置
-/// 
-/// 【注意事项】
-/// - 使用前需先设置AppConfig.apiBaseUrl
-/// - 生产环境建议关闭详细日志
-/// - 敏感信息不要打印在日志中
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 初始化（在main.dart中调用）
-/// ApiService().init();
-/// 
-/// // GET请求
-/// final response = await ApiService().get('/users');
-/// 
-/// // POST请求
-/// final response = await ApiService().post('/login', data: {
-///   'username': 'admin',
-///   'password': '123456',
-/// });
-/// ```
+// 网络请求服务类
+// 
+// 【文件作用】
+// 基于Dio封装的网络请求服务
+// 提供统一的请求拦截、错误处理和日志记录
+// 
+// 【使用场景】
+// - 发起HTTP请求（GET、POST、PUT、DELETE等）
+// - 处理API响应
+// - 统一错误处理
+// - 请求日志记录
+// 
+// 【设计理念】
+// - 单例模式确保全局只有一个Dio实例
+// - 拦截器统一处理请求/响应/错误
+// - 支持请求超时配置
+// 
+// 【注意事项】
+// - 使用前需先设置AppConfig.apiBaseUrl
+// - 生产环境建议关闭详细日志
+// - 敏感信息不要打印在日志中
+// 
+// 【使用示例】
+// ```dart
+// // 初始化（在main.dart中调用）
+// ApiService().init();
+// 
+// // GET请求
+// final response = await ApiService().get('/users');
+// 
+// // POST请求
+// final response = await ApiService().post('/login', data: {
+//   'username': 'admin',
+//   'password': '123456',
+// });
+// ```
 import 'package:dio/dio.dart';
 import '../constants/app_config.dart';
 import '../utils/app_logger.dart';

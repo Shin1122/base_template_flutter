@@ -1,90 +1,97 @@
-/// 应用入口文件
-/// 
-/// ## 文件说明
-/// 本文件是 Flutter 应用的入口文件，负责应用的启动和初始化。
-/// 包括 Flutter 绑定初始化、服务初始化、系统配置等。
-/// 
-/// ## 设计理念
-/// - **异步初始化**：支持异步服务的初始化
-/// - **服务预加载**：在应用启动前加载必要的服务
-/// - **系统配置**：设置屏幕方向、状态栏样式等
-/// - **全局包裹**：包裹全局功能组件（Toast、ScreenUtil等）
-/// 
-/// ## 主要功能
-/// 1. 初始化 Flutter 绑定
-/// 2. 设置屏幕方向（仅竖屏）
-/// 3. 配置系统 UI 样式
-/// 4. 初始化核心服务（存储、数据库、网络）
-/// 5. 启动应用根组件
-/// 
-/// ## 启动流程
-/// 
-/// ```
-/// main()
-///   ↓
-/// WidgetsFlutterBinding.ensureInitialized()
-///   ↓
-/// SystemChrome.setPreferredOrientations() // 设置屏幕方向
-///   ↓
-/// SystemChrome.setSystemUIOverlayStyle() // 设置系统UI样式
-///   ↓
-/// StorageService.init() // 初始化存储服务
-///   ↓
-/// IsarService.instance // 初始化数据库
-///   ↓
-/// ApiService().init() // 初始化网络服务
-///   ↓
-/// runApp(AppRoot()) // 启动应用
-/// ```
-/// 
-/// ## 使用示例
-/// 
-/// ### 正常启动
-/// ```dart
-/// void main() async {
-///   WidgetsFlutterBinding.ensureInitialized();
-///   await initServices();
-///   runApp(const AppRoot());
-/// }
-/// ```
-/// 
-/// ### 添加新服务初始化
-/// ```dart
-/// Future<void> initServices() async {
-///   // 初始化存储服务
-///   await StorageService.init();
-///   
-///   // 初始化数据库
-///   await IsarService.instance;
-///   
-///   // 初始化网络服务
-///   ApiService().init();
-///   
-///   // 添加新服务
-///   await FirebaseApp.initializeApp();
-///   await PushNotificationService.init();
-/// }
-/// ```
-/// 
-/// ## 注意事项
-/// - 必须先调用 WidgetsFlutterBinding.ensureInitialized()
-/// - 异步服务初始化要使用 await
-/// - 屏幕方向设置要在 runApp 之前
-/// - 系统UI样式设置要在 runApp 之前
-/// 
-/// ## 相关文件
-/// - [app.dart]：应用根组件
-/// - [storage_service.dart]：存储服务
-/// - [isar_service.dart]：数据库服务
-/// - [api_service.dart]：网络服务
+// 应用入口文件
+// 
+// ## 文件说明
+// 本文件是 Flutter 应用的入口文件，负责应用的启动和初始化。
+// 包括 Flutter 绑定初始化、服务初始化、系统配置等。
+// 
+// ## 设计理念
+// - **异步初始化**：支持异步服务的初始化
+// - **服务预加载**：在应用启动前加载必要的服务
+// - **系统配置**：设置屏幕方向、状态栏样式等
+// - **全局包裹**：包裹全局功能组件（Toast、ScreenUtil等）
+// 
+// ## 主要功能
+// 1. 初始化 Flutter 绑定
+// 2. 设置屏幕方向（仅竖屏）
+// 3. 配置系统 UI 样式
+// 4. 初始化核心服务（存储、数据库、网络）
+// 5. 启动应用根组件
+// 
+// ## 启动流程
+// 
+// ```
+// main()
+//   ↓
+// WidgetsFlutterBinding.ensureInitialized()
+//   ↓
+// SystemChrome.setPreferredOrientations() // 设置屏幕方向
+//   ↓
+// SystemChrome.setSystemUIOverlayStyle() // 设置系统UI样式
+//   ↓
+// StorageService.init() // 初始化存储服务
+//   ↓
+// IsarService.instance // 初始化数据库
+//   ↓
+// ApiService().init() // 初始化网络服务
+//   ↓
+// runApp(AppRoot()) // 启动应用
+// ```
+// 
+// ## 使用示例
+// 
+// ### 正常启动
+// ```dart
+// void main() async {
+//   WidgetsFlutterBinding.ensureInitialized();
+//   await initServices();
+//   runApp(const AppRoot());
+// }
+// ```
+// 
+// ### 添加新服务初始化
+// ```dart
+// Future<void> initServices() async {
+//   // 初始化存储服务
+//   await StorageService.init();
+//   
+//   // 初始化数据库
+//   await IsarService.instance;
+//   
+//   // 初始化网络服务
+//   ApiService().init();
+//   
+//   // 添加新服务
+//   await FirebaseApp.initializeApp();
+//   await PushNotificationService.init();
+// }
+// ```
+// 
+// ## 注意事项
+// - 必须先调用 WidgetsFlutterBinding.ensureInitialized()
+// - 异步服务初始化要使用 await
+// - 屏幕方向设置要在 runApp 之前
+// - 系统UI样式设置要在 runApp 之前
+// 
+// ## 相关文件
+// - [app.dart]：应用根组件
+// - [storage_service.dart]：存储服务
+// - [isar_service.dart]：数据库服务
+// - [api_service.dart]：网络服务
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:oktoast/oktoast.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'app.dart';
 import 'core/services/api_service.dart';
 import 'core/services/isar_service.dart';
 import 'core/services/storage_service.dart';
+import 'core/services/network_service.dart';
+import 'core/services/global_controller.dart';
+import 'core/services/cache_service.dart';
+import 'core/services/permission_service.dart';
+import 'core/services/i18n_service.dart';
+import 'core/constants/template_config.dart';
 
 /// 应用入口函数
 /// 
@@ -288,6 +295,66 @@ void main() async {
   /// - 需要在 app_config.dart 中配置 API_BASE_URL
   /// - 生产环境需要配置 HTTPS
   ApiService().init();
+  
+  /// 初始化网络状态检测服务
+  /// 
+  /// 监听网络连接状态变化
+  if (TemplateConfig.enableNetworkMonitor) {
+    Get.put(NetworkService());
+  }
+  
+  /// 初始化全局状态控制器
+  /// 
+  /// 管理全局加载状态和错误处理
+  if (TemplateConfig.enableGlobalLoading) {
+    Get.put(GlobalController());
+  }
+  
+  /// 初始化缓存服务
+  /// 
+  /// 提供数据缓存功能
+  if (TemplateConfig.enableCacheService) {
+    Get.put(CacheService());
+  }
+  
+  /// 初始化权限服务
+  /// 
+  /// 封装权限请求功能
+  if (TemplateConfig.enablePermissionService) {
+    Get.put(PermissionService());
+  }
+  
+  /// 初始化国际化服务
+  /// 
+  /// 基于GetX的多语言支持，提供中英文双语切换。
+  /// 
+  /// 功能特点：
+  /// - 支持中文（zh_CN）和英文（en_US）
+  /// - 支持参数插值（如 "欢迎 {name}"）
+  /// - 提供 .tr() 扩展方法，使用简洁
+  /// - 支持跟随系统语言
+  /// 
+  /// 使用示例：
+  /// ```dart
+  /// // 在 Widget 中使用
+  /// Text('common_loading'.tr()) // 显示 "加载中..." 或 "Loading..."
+  /// 
+  /// // 切换语言
+  /// I18nService.to.setLocale(const Locale('en', 'US'));
+  /// ```
+  if (TemplateConfig.enableI18n) {
+    Get.put(I18nService());
+    
+    final savedLanguage = StorageService.read<String>('app_language');
+    if (savedLanguage != null) {
+      final parts = savedLanguage.split('_');
+      if (parts.length == 2) {
+        I18nService.to.setLocale(Locale(parts[0], parts[1]));
+      }
+    } else {
+      I18nService.to.followSystem();
+    }
+  }
 
   /// 启动应用
   /// 

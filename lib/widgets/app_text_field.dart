@@ -1,206 +1,206 @@
-/// 通用输入框组件
-/// 
-/// ## 文件说明
-/// 本文件定义了一个高度可定制的无样式基础输入框组件 [AppTextField]。
-/// 该组件不预设任何样式，完全由调用者控制外观，适用于需要自定义样式的场景。
-/// 
-/// ## 设计理念
-/// - **无样式设计**：组件本身不包含任何默认样式，完全依赖外部传入
-/// - **高度可定制**：支持自定义边框、背景、图标、验证等
-/// - **内置功能**：密码可见性切换、表单验证
-/// - **响应式交互**：支持焦点管理、键盘类型配置
-/// 
-/// ## 主要功能
-/// 1. 支持多种键盘类型（文本、数字、邮箱、电话等）
-/// 2. 内置密码可见性切换功能
-/// 3. 支持表单验证
-/// 4. 支持多行输入
-/// 5. 支持前缀/后缀图标和组件
-/// 6. 完全自定义的装饰样式
-/// 
-/// ## 使用示例
-/// 
-/// ### 基础用法
-/// ```dart
-/// AppTextField(
-///   controller: textController,
-///   hintText: '请输入内容',
-///   onChanged: (value) {
-///     print('输入内容: $value');
-///   },
-/// )
-/// ```
-/// 
-/// ### 带标签的输入框
-/// ```dart
-/// AppTextField(
-///   controller: nameController,
-///   labelText: '用户名',
-///   hintText: '请输入用户名',
-///   prefixIcon: Icon(Icons.person),
-/// )
-/// ```
-/// 
-/// ### 密码输入框
-/// ```dart
-/// AppTextField(
-///   controller: passwordController,
-///   labelText: '密码',
-///   hintText: '请输入密码',
-///   obscureText: true, // 自动显示密码可见性切换按钮
-///   prefixIcon: Icon(Icons.lock),
-///   validator: AppTextFieldValidators.password,
-/// )
-/// ```
-/// 
-/// ### 带验证的输入框
-/// ```dart
-/// Form(
-///   key: formKey,
-///   child: Column(
-///     children: [
-///       AppTextField(
-///         controller: emailController,
-///         hintText: '请输入邮箱',
-///         keyboardType: TextInputType.emailAddress,
-///         validator: AppTextFieldValidators.email,
-///       ),
-///       AppTextField(
-///         controller: phoneController,
-///         hintText: '请输入手机号',
-///         keyboardType: TextInputType.phone,
-///         validator: AppTextFieldValidators.phone,
-///       ),
-///     ],
-///   ),
-/// )
-/// ```
-/// 
-/// ### 多行输入框
-/// ```dart
-/// AppTextField(
-///   controller: contentController,
-///   hintText: '请输入内容',
-///   maxLines: 5,
-///   minLines: 3,
-/// )
-/// ```
-/// 
-/// ### 自定义样式
-/// ```dart
-/// AppTextField(
-///   controller: controller,
-///   hintText: '自定义样式',
-///   fillColor: Colors.grey[100],
-///   filled: true,
-///   border: OutlineInputBorder(
-///     borderRadius: BorderRadius.circular(12),
-///     borderSide: BorderSide.none,
-///   ),
-///   contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-/// )
-/// ```
-/// 
-/// ### 带前缀和后缀组件
-/// ```dart
-/// AppTextField(
-///   controller: priceController,
-///   hintText: '请输入金额',
-///   keyboardType: TextInputType.number,
-///   prefix: Text('¥ '),
-///   suffix: Text('.00'),
-/// )
-/// ```
-/// 
-/// ### 只读输入框
-/// ```dart
-/// AppTextField(
-///   controller: dateController,
-///   hintText: '选择日期',
-///   readOnly: true,
-///   onTap: () async {
-///     final date = await showDatePicker(
-///       context: context,
-///       initialDate: DateTime.now(),
-///       firstDate: DateTime(2000),
-///       lastDate: DateTime(2100),
-///     );
-///     if (date != null) {
-///       dateController.text = DateFormat('yyyy-MM-dd').format(date);
-///     }
-///   },
-/// )
-/// ```
-/// 
-/// ### 配合焦点管理
-/// ```dart
-/// class MyPage extends StatefulWidget {
-///   @override
-///   _MyPageState createState() => _MyPageState();
-/// }
-/// 
-/// class _MyPageState extends State<MyPage> {
-///   final FocusNode _focusNode = FocusNode();
-///   final TextEditingController _controller = TextEditingController();
-///   
-///   @override
-///   void initState() {
-///     super.initState();
-///     _focusNode.addListener(() {
-///       if (_focusNode.hasFocus) {
-///         print('输入框获得焦点');
-///       } else {
-///         print('输入框失去焦点');
-///       }
-///     });
-///   }
-///   
-///   @override
-///   void dispose() {
-///     _focusNode.dispose();
-///     _controller.dispose();
-///     super.dispose();
-///   }
-///   
-///   @override
-///   Widget build(BuildContext context) {
-///     return AppTextField(
-///       controller: _controller,
-///       focusNode: _focusNode,
-///       hintText: '焦点管理示例',
-///     );
-///   }
-/// }
-/// ```
-/// 
-/// ## 验证器使用
-/// 
-/// [AppTextFieldValidators] 提供了常用的验证方法：
-/// 
-/// ```dart
-/// // 必填验证
-/// validator: (value) => AppTextFieldValidators.required(value, '用户名'),
-/// 
-/// // 邮箱验证
-/// validator: AppTextFieldValidators.email,
-/// 
-/// // 密码验证（最少6位）
-/// validator: (value) => AppTextFieldValidators.password(value, 6),
-/// 
-/// // 手机号验证
-/// validator: AppTextFieldValidators.phone,
-/// ```
-/// 
-/// ## 注意事项
-/// - 当 [obscureText] 为 true 时，自动显示密码可见性切换按钮
-/// - [decoration] 参数优先级最高，如果设置了 [decoration]，其他装饰参数将被忽略
-/// - 建议配合 Form 组件使用以启用表单验证
-/// - 使用 TextEditingController 时，记得在 dispose 中释放
-/// 
-/// ## 相关文件
-/// - [AppButton]：通用按钮组件
-/// - [Validators]：验证工具类
-/// - [AppTextFieldValidators]：输入框验证器集合
+// 通用输入框组件
+// 
+// ## 文件说明
+// 本文件定义了一个高度可定制的无样式基础输入框组件 [AppTextField]。
+// 该组件不预设任何样式，完全由调用者控制外观，适用于需要自定义样式的场景。
+// 
+// ## 设计理念
+// - **无样式设计**：组件本身不包含任何默认样式，完全依赖外部传入
+// - **高度可定制**：支持自定义边框、背景、图标、验证等
+// - **内置功能**：密码可见性切换、表单验证
+// - **响应式交互**：支持焦点管理、键盘类型配置
+// 
+// ## 主要功能
+// 1. 支持多种键盘类型（文本、数字、邮箱、电话等）
+// 2. 内置密码可见性切换功能
+// 3. 支持表单验证
+// 4. 支持多行输入
+// 5. 支持前缀/后缀图标和组件
+// 6. 完全自定义的装饰样式
+// 
+// ## 使用示例
+// 
+// ### 基础用法
+// ```dart
+// AppTextField(
+//   controller: textController,
+//   hintText: '请输入内容',
+//   onChanged: (value) {
+//     print('输入内容: $value');
+//   },
+// )
+// ```
+// 
+// ### 带标签的输入框
+// ```dart
+// AppTextField(
+//   controller: nameController,
+//   labelText: '用户名',
+//   hintText: '请输入用户名',
+//   prefixIcon: Icon(Icons.person),
+// )
+// ```
+// 
+// ### 密码输入框
+// ```dart
+// AppTextField(
+//   controller: passwordController,
+//   labelText: '密码',
+//   hintText: '请输入密码',
+//   obscureText: true, // 自动显示密码可见性切换按钮
+//   prefixIcon: Icon(Icons.lock),
+//   validator: AppTextFieldValidators.password,
+// )
+// ```
+// 
+// ### 带验证的输入框
+// ```dart
+// Form(
+//   key: formKey,
+//   child: Column(
+//     children: [
+//       AppTextField(
+//         controller: emailController,
+//         hintText: '请输入邮箱',
+//         keyboardType: TextInputType.emailAddress,
+//         validator: AppTextFieldValidators.email,
+//       ),
+//       AppTextField(
+//         controller: phoneController,
+//         hintText: '请输入手机号',
+//         keyboardType: TextInputType.phone,
+//         validator: AppTextFieldValidators.phone,
+//       ),
+//     ],
+//   ),
+// )
+// ```
+// 
+// ### 多行输入框
+// ```dart
+// AppTextField(
+//   controller: contentController,
+//   hintText: '请输入内容',
+//   maxLines: 5,
+//   minLines: 3,
+// )
+// ```
+// 
+// ### 自定义样式
+// ```dart
+// AppTextField(
+//   controller: controller,
+//   hintText: '自定义样式',
+//   fillColor: Colors.grey[100],
+//   filled: true,
+//   border: OutlineInputBorder(
+//     borderRadius: BorderRadius.circular(12),
+//     borderSide: BorderSide.none,
+//   ),
+//   contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+// )
+// ```
+// 
+// ### 带前缀和后缀组件
+// ```dart
+// AppTextField(
+//   controller: priceController,
+//   hintText: '请输入金额',
+//   keyboardType: TextInputType.number,
+//   prefix: Text('¥ '),
+//   suffix: Text('.00'),
+// )
+// ```
+// 
+// ### 只读输入框
+// ```dart
+// AppTextField(
+//   controller: dateController,
+//   hintText: '选择日期',
+//   readOnly: true,
+//   onTap: () async {
+//     final date = await showDatePicker(
+//       context: context,
+//       initialDate: DateTime.now(),
+//       firstDate: DateTime(2000),
+//       lastDate: DateTime(2100),
+//     );
+//     if (date != null) {
+//       dateController.text = DateFormat('yyyy-MM-dd').format(date);
+//     }
+//   },
+// )
+// ```
+// 
+// ### 配合焦点管理
+// ```dart
+// class MyPage extends StatefulWidget {
+//   @override
+//   _MyPageState createState() => _MyPageState();
+// }
+// 
+// class _MyPageState extends State<MyPage> {
+//   final FocusNode _focusNode = FocusNode();
+//   final TextEditingController _controller = TextEditingController();
+//   
+//   @override
+//   void initState() {
+//     super.initState();
+//     _focusNode.addListener(() {
+//       if (_focusNode.hasFocus) {
+//         print('输入框获得焦点');
+//       } else {
+//         print('输入框失去焦点');
+//       }
+//     });
+//   }
+//   
+//   @override
+//   void dispose() {
+//     _focusNode.dispose();
+//     _controller.dispose();
+//     super.dispose();
+//   }
+//   
+//   @override
+//   Widget build(BuildContext context) {
+//     return AppTextField(
+//       controller: _controller,
+//       focusNode: _focusNode,
+//       hintText: '焦点管理示例',
+//     );
+//   }
+// }
+// ```
+// 
+// ## 验证器使用
+// 
+// [AppTextFieldValidators] 提供了常用的验证方法：
+// 
+// ```dart
+// // 必填验证
+// validator: (value) => AppTextFieldValidators.required(value, '用户名'),
+// 
+// // 邮箱验证
+// validator: AppTextFieldValidators.email,
+// 
+// // 密码验证（最少6位）
+// validator: (value) => AppTextFieldValidators.password(value, 6),
+// 
+// // 手机号验证
+// validator: AppTextFieldValidators.phone,
+// ```
+// 
+// ## 注意事项
+// - 当 [obscureText] 为 true 时，自动显示密码可见性切换按钮
+// - [decoration] 参数优先级最高，如果设置了 [decoration]，其他装饰参数将被忽略
+// - 建议配合 Form 组件使用以启用表单验证
+// - 使用 TextEditingController 时，记得在 dispose 中释放
+// 
+// ## 相关文件
+// - [AppButton]：通用按钮组件
+// - [Validators]：验证工具类
+// - [AppTextFieldValidators]：输入框验证器集合
 import 'package:flutter/material.dart';
 import '../core/utils/validators.dart';
 

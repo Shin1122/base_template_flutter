@@ -1,7 +1,7 @@
-/// 主题数据配置文件
-/// 
-/// 定义应用的亮色和暗色主题
-/// 包括颜色、按钮样式、输入框样式等
+// 主题数据配置文件
+// 
+// 定义应用的亮色和暗色主题
+// 包括颜色、按钮样式、输入框样式等
 import 'package:flutter/material.dart';
 import '../constants/app_constants.dart';
 

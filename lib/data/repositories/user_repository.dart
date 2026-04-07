@@ -1,37 +1,37 @@
-/// 用户数据仓库
-/// 
-/// 【文件作用】
-/// 封装用户相关的数据库操作
-/// 提供增删改查等CRUD方法
-/// 
-/// 【设计理念】
-/// - Repository模式，隔离数据访问层
-/// - 封装Isar数据库操作细节
-/// - 提供统一的接口给业务层使用
-/// 
-/// 【使用场景】
-/// - 用户注册/登录
-/// - 用户信息管理
-/// - VIP状态管理
-/// 
-/// 【注意事项】
-/// - 所有数据库操作都是异步的
-/// - 写操作需要在事务中执行
-/// - 建议在Controller中调用
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 在Controller中使用
-/// class UserController extends GetxController {
-///   final UserRepository _userRepository = UserRepository();
-///   
-///   Future<void> loadUser(int id) async {
-///     final user = await _userRepository.getUser(id);
-///     // 处理用户数据
-///   }
-/// }
-/// ```
-import 'package:isar/isar.dart';
+// 用户数据仓库
+// 
+// 【文件作用】
+// 封装用户相关的数据库操作
+// 提供增删改查等CRUD方法
+// 
+// 【设计理念】
+// - Repository模式，隔离数据访问层
+// - 封装Isar数据库操作细节
+// - 提供统一的接口给业务层使用
+// 
+// 【使用场景】
+// - 用户注册/登录
+// - 用户信息管理
+// - VIP状态管理
+// 
+// 【注意事项】
+// - 所有数据库操作都是异步的
+// - 写操作需要在事务中执行
+// - 建议在Controller中调用
+// 
+// 【使用示例】
+// ```dart
+// // 在Controller中使用
+// class UserController extends GetxController {
+//   final UserRepository _userRepository = UserRepository();
+//   
+//   Future<void> loadUser(int id) async {
+//     final user = await _userRepository.getUser(id);
+//     // 处理用户数据
+//   }
+// }
+// ```
+import 'package:isar_community/isar.dart';
 import '../models/user_model.dart';
 import '../../core/services/isar_service.dart';
 

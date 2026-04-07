@@ -1,0 +1,146 @@
+library;
+
+class Region {
+  final String code;
+  final String name;
+  final List<Region>? children;
+  
+  const Region({
+    required this.code,
+    required this.name,
+    this.children,
+  });
+}
+
+class RegionPickerService {
+  static final RegionPickerService _instance = RegionPickerService._internal();
+  factory RegionPickerService() => _instance;
+  RegionPickerService._internal();
+  
+  final List<Region> _provinces = _getChinaRegions();
+  
+  List<Region> get provinces => _provinces;
+  
+  static List<Region> _getChinaRegions() {
+    return [
+      Region(code: '110000', name: '北京市', children: [
+        Region(code: '110100', name: '市辖区', children: [
+          Region(code: '110101', name: '东城区'),
+          Region(code: '110102', name: '西城区'),
+          Region(code: '110105', name: '朝阳区'),
+          Region(code: '110106', name: '丰台区'),
+          Region(code: '110107', name: '石景山区'),
+          Region(code: '110108', name: '海淀区'),
+          Region(code: '110109', name: '门头沟区'),
+          Region(code: '110111', name: '房山区'),
+          Region(code: '110112', name: '通州区'),
+          Region(code: '110113', name: '顺义区'),
+          Region(code: '110114', name: '昌平区'),
+          Region(code: '110115', name: '大兴区'),
+          Region(code: '110116', name: '怀柔区'),
+          Region(code: '110117', name: '平谷区'),
+          Region(code: '110118', name: '密云区'),
+          Region(code: '110119', name: '延庆区'),
+        ]),
+      ]),
+      Region(code: '310000', name: '上海市', children: [
+        Region(code: '310100', name: '市辖区', children: [
+          Region(code: '310101', name: '黄浦区'),
+          Region(code: '310104', name: '徐汇区'),
+          Region(code: '310105', name: '长宁区'),
+          Region(code: '310106', name: '静安区'),
+          Region(code: '310107', name: '普陀区'),
+          Region(code: '310109', name: '虹口区'),
+          Region(code: '310110', name: '杨浦区'),
+          Region(code: '310112', name: '闵行区'),
+          Region(code: '310113', name: '宝山区'),
+          Region(code: '310114', name: '嘉定区'),
+          Region(code: '310115', name: '浦东新区'),
+          Region(code: '310116', name: '金山区'),
+          Region(code: '310117', name: '松江区'),
+          Region(code: '310118', name: '青浦区'),
+          Region(code: '310120', name: '奉贤区'),
+          Region(code: '310151', name: '崇明区'),
+        ]),
+      ]),
+      Region(code: '440000', name: '广东省', children: [
+        Region(code: '440100', name: '广州市', children: [
+          Region(code: '440103', name: '荔湾区'),
+          Region(code: '440104', name: '越秀区'),
+          Region(code: '440105', name: '海珠区'),
+          Region(code: '440106', name: '天河区'),
+          Region(code: '440111', name: '白云区'),
+          Region(code: '440112', name: '黄埔区'),
+          Region(code: '440113', name: '番禺区'),
+          Region(code: '440114', name: '花都区'),
+          Region(code: '440115', name: '南沙区'),
+          Region(code: '440117', name: '从化区'),
+          Region(code: '440118', name: '增城区'),
+        ]),
+        Region(code: '440300', name: '深圳市', children: [
+          Region(code: '440303', name: '罗湖区'),
+          Region(code: '440304', name: '福田区'),
+          Region(code: '440305', name: '南山区'),
+          Region(code: '440306', name: '宝安区'),
+          Region(code: '440307', name: '龙岗区'),
+          Region(code: '440308', name: '盐田区'),
+          Region(code: '440309', name: '龙华区'),
+          Region(code: '440310', name: '坪山区'),
+          Region(code: '440311', name: '光明区'),
+        ]),
+      ]),
+      Region(code: '330000', name: '浙江省', children: [
+        Region(code: '330100', name: '杭州市', children: [
+          Region(code: '330102', name: '上城区'),
+          Region(code: '330103', name: '下城区'),
+          Region(code: '330104', name: '江干区'),
+          Region(code: '330105', name: '拱墅区'),
+          Region(code: '330106', name: '西湖区'),
+          Region(code: '330108', name: '滨江区'),
+          Region(code: '330109', name: '萧山区'),
+          Region(code: '330110', name: '余杭区'),
+          Region(code: '330111', name: '富阳区'),
+          Region(code: '330112', name: '临安区'),
+        ]),
+        Region(code: '330200', name: '宁波市', children: [
+          Region(code: '330203', name: '海曙区'),
+          Region(code: '330205', name: '江北区'),
+          Region(code: '330206', name: '北仑区'),
+          Region(code: '330211', name: '镇海区'),
+          Region(code: '330212', name: '鄞州区'),
+          Region(code: '330213', name: '奉化区'),
+        ]),
+      ]),
+    ];
+  }
+  
+  Region? getProvince(String code) {
+    try {
+      return _provinces.firstWhere((p) => p.code == code);
+    } catch (e) {
+      return null;
+    }
+  }
+  
+  Region? getCity(String provinceCode, String cityCode) {
+    final province = getProvince(provinceCode);
+    if (province?.children == null) return null;
+    
+    try {
+      return province!.children!.firstWhere((c) => c.code == cityCode);
+    } catch (e) {
+      return null;
+    }
+  }
+  
+  Region? getDistrict(String provinceCode, String cityCode, String districtCode) {
+    final city = getCity(provinceCode, cityCode);
+    if (city?.children == null) return null;
+    
+    try {
+      return city!.children!.firstWhere((d) => d.code == districtCode);
+    } catch (e) {
+      return null;
+    }
+  }
+}

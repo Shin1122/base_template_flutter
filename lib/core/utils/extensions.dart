@@ -1,24 +1,24 @@
-/// 扩展方法定义文件
-/// 
-/// 【文件作用】
-/// 为String、BuildContext等类型添加便捷的扩展方法
-/// 提供常用的验证和Toast提示功能
-/// 
-/// 【设计理念】
-/// - 使用Dart扩展方法特性，为现有类型添加功能
-/// - 无需继承即可扩展类型功能
-/// - 提供更简洁的调用方式
-/// 
-/// 【使用示例】
-/// ```dart
-/// // String验证扩展
-/// 'test@example.com'.isValidEmail; // true
-/// '13800138000'.isValidPhone; // true
-/// 
-/// // BuildContext Toast扩展
-/// context.showSuccess('操作成功');
-/// context.showError('操作失败');
-/// ```
+// 扩展方法定义文件
+// 
+// 【文件作用】
+// 为String、BuildContext等类型添加便捷的扩展方法
+// 提供常用的验证和Toast提示功能
+// 
+// 【设计理念】
+// - 使用Dart扩展方法特性，为现有类型添加功能
+// - 无需继承即可扩展类型功能
+// - 提供更简洁的调用方式
+// 
+// 【使用示例】
+// ```dart
+// // String验证扩展
+// 'test@example.com'.isValidEmail; // true
+// '13800138000'.isValidPhone; // true
+// 
+// // BuildContext Toast扩展
+// context.showSuccess('操作成功');
+// context.showError('操作失败');
+// ```
 import 'package:flutter/material.dart';
 import 'package:oktoast/oktoast.dart';
 import '../constants/app_constants.dart';

@@ -1,34 +1,34 @@
-/// 应用设置数据模型
-/// 
-/// 【文件作用】
-/// 定义应用配置信息的数据库模型
-/// 使用Isar数据库进行本地持久化存储
-/// 
-/// 【使用场景】
-/// - 存储主题设置
-/// - 保存语言偏好
-/// - 记录首次启动状态
-/// - 管理通知设置
-/// 
-/// 【设计理念】
-/// - 单例模式，应用中只有一份设置
-/// - 支持运行时动态修改
-/// - 自动持久化存储
-/// 
-/// 【注意事项】
-/// - 修改字段后需要重新运行 build_runner
-/// - 命令: flutter pub run build_runner build
-/// - 不要手动修改 .g.dart 文件
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 获取设置
-/// final settings = await settingsRepository.getSettings();
-/// 
-/// // 修改设置
-/// await settingsRepository.setDarkMode(true);
-/// ```
-import 'package:isar/isar.dart';
+// 应用设置数据模型
+// 
+// 【文件作用】
+// 定义应用配置信息的数据库模型
+// 使用Isar数据库进行本地持久化存储
+// 
+// 【使用场景】
+// - 存储主题设置
+// - 保存语言偏好
+// - 记录首次启动状态
+// - 管理通知设置
+// 
+// 【设计理念】
+// - 单例模式，应用中只有一份设置
+// - 支持运行时动态修改
+// - 自动持久化存储
+// 
+// 【注意事项】
+// - 修改字段后需要重新运行 build_runner
+// - 命令: flutter pub run build_runner build
+// - 不要手动修改 .g.dart 文件
+// 
+// 【使用示例】
+// ```dart
+// // 获取设置
+// final settings = await settingsRepository.getSettings();
+// 
+// // 修改设置
+// await settingsRepository.setDarkMode(true);
+// ```
+import 'package:isar_community/isar.dart';
 
 /// 自动生成的代码文件
 /// 
@@ -193,6 +193,10 @@ class AppSettingModel {
   /// 
   /// 【返回值】
   /// 返回时间差，如果未登录返回null
+  /// 
+  /// 【说明】
+  /// 使用@ignore注解，因为Isar不支持Duration类型
+  @ignore
   Duration? get timeSinceLastLogin {
     final loginTime = lastLoginDateTime;
     if (loginTime == null) return null;

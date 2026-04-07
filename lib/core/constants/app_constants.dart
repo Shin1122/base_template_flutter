@@ -1,24 +1,24 @@
-/// 应用常量定义文件
-/// 
-/// 【文件作用】
-/// 定义应用中使用的颜色、字体等静态常量
-/// 便于统一管理UI相关的固定值
-/// 
-/// 【设计理念】
-/// - 使用静态常量确保全局一致性
-/// - 集中管理便于主题切换和维护
-/// - 与Tailwind CSS颜色体系对齐
-/// 
-/// 【使用方式】
-/// ```dart
-/// Container(color: AppColors.primary);
-/// Text('Hello', style: TextStyle(fontFamily: AppFonts.primaryFont));
-/// ```
-/// 
-/// 【颜色说明】
-/// 颜色值采用16进制格式：0xFF + RRGGBB
-/// - FF: 透明度（FF表示完全不透明）
-/// - RRGGBB: RGB颜色值
+// 应用常量定义文件
+// 
+// 【文件作用】
+// 定义应用中使用的颜色、字体等静态常量
+// 便于统一管理UI相关的固定值
+// 
+// 【设计理念】
+// - 使用静态常量确保全局一致性
+// - 集中管理便于主题切换和维护
+// - 与Tailwind CSS颜色体系对齐
+// 
+// 【使用方式】
+// ```dart
+// Container(color: AppColors.primary);
+// Text('Hello', style: TextStyle(fontFamily: AppFonts.primaryFont));
+// ```
+// 
+// 【颜色说明】
+// 颜色值采用16进制格式：0xFF + RRGGBB
+// - FF: 透明度（FF表示完全不透明）
+// - RRGGBB: RGB颜色值
 import 'package:flutter/material.dart';
 
 /// 应用颜色常量
@@ -241,7 +241,7 @@ class AppShadows {
   /// 用于轻微浮起的元素
   static List<BoxShadow> get sm => [
     BoxShadow(
-      color: Colors.black.withOpacity(0.05),
+      color: Colors.black.withValues(alpha: 0.05),
       blurRadius: 4,
       offset: const Offset(0, 2),
     ),
@@ -251,7 +251,7 @@ class AppShadows {
   /// 用于卡片、按钮等
   static List<BoxShadow> get md => [
     BoxShadow(
-      color: Colors.black.withOpacity(0.08),
+      color: Colors.black.withValues(alpha: 0.08),
       blurRadius: 8,
       offset: const Offset(0, 4),
     ),
@@ -261,7 +261,7 @@ class AppShadows {
   /// 用于弹窗、底部抽屉等
   static List<BoxShadow> get lg => [
     BoxShadow(
-      color: Colors.black.withOpacity(0.12),
+      color: Colors.black.withValues(alpha: 0.12),
       blurRadius: 16,
       offset: const Offset(0, 8),
     ),
@@ -271,7 +271,7 @@ class AppShadows {
   /// 用于主要按钮
   static List<BoxShadow> get primary => [
     BoxShadow(
-      color: TailwindColors.indigo500.withOpacity(0.3),
+      color: TailwindColors.indigo500.withValues(alpha: 0.3),
       blurRadius: 12,
       offset: const Offset(0, 4),
     ),

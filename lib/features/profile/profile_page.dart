@@ -1,44 +1,44 @@
-/// 个人中心页
-/// 
-/// 【文件作用】
-/// 展示用户个人信息和常用功能入口
-/// 作为用户管理个人账户的主要页面
-/// 
-/// 【使用场景】
-/// - 查看个人资料
-/// - 编辑用户信息
-/// - 管理VIP会员
-/// - 查看历史记录和收藏
-/// - 退出登录
-/// 
-/// 【设计理念】
-/// - 卡片式布局，信息层次清晰
-/// - 头像区域突出展示用户身份
-/// - 功能入口分组排列
-/// - Tailwind风格的现代UI
-/// 
-/// 【架构说明】
-/// - ProfileController: 管理用户数据和操作
-/// - ProfilePage: 渲染个人中心UI
-/// 
-/// 【功能模块】
-/// 1. 用户信息卡片 - 头像、用户名、邮箱
-/// 2. 功能菜单 - 编辑资料、VIP、历史、收藏
-/// 3. 退出登录 - 底部独立按钮
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 作为Tab页面使用
-/// const ProfilePage()
-/// 
-/// // 路由跳转
-/// Get.toNamed(Routes.profile);
-/// ```
-/// 
-/// 【注意事项】
-/// - VIP功能可通过AppConfig.isVipEnabled控制显示
-/// - 用户数据从本地数据库加载
-/// - 退出登录会清空导航栈
+// 个人中心页
+// 
+// 【文件作用】
+// 展示用户个人信息和常用功能入口
+// 作为用户管理个人账户的主要页面
+// 
+// 【使用场景】
+// - 查看个人资料
+// - 编辑用户信息
+// - 管理VIP会员
+// - 查看历史记录和收藏
+// - 退出登录
+// 
+// 【设计理念】
+// - 卡片式布局，信息层次清晰
+// - 头像区域突出展示用户身份
+// - 功能入口分组排列
+// - Tailwind风格的现代UI
+// 
+// 【架构说明】
+// - ProfileController: 管理用户数据和操作
+// - ProfilePage: 渲染个人中心UI
+// 
+// 【功能模块】
+// 1. 用户信息卡片 - 头像、用户名、邮箱
+// 2. 功能菜单 - 编辑资料、VIP、历史、收藏
+// 3. 退出登录 - 底部独立按钮
+// 
+// 【使用示例】
+// ```dart
+// // 作为Tab页面使用
+// const ProfilePage()
+// 
+// // 路由跳转
+// Get.toNamed(Routes.profile);
+// ```
+// 
+// 【注意事项】
+// - VIP功能可通过AppConfig.isVipEnabled控制显示
+// - 用户数据从本地数据库加载
+// - 退出登录会清空导航栈
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/constants/routes.dart';
@@ -227,7 +227,7 @@ class ProfilePage extends GetView<ProfileController> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 2),
                       ),
@@ -288,7 +288,7 @@ class ProfilePage extends GetView<ProfileController> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 2),
                       ),
@@ -300,6 +300,18 @@ class ProfilePage extends GetView<ProfileController> {
                         icon: Icons.person_outline,
                         title: '编辑资料',
                         onTap: () {},
+                      ),
+                      const Divider(height: 1, indent: 56),
+                      _buildMenuItem(
+                        icon: Icons.notifications_outlined,
+                        title: '消息中心',
+                        onTap: () => Get.toNamed(Routes.message),
+                      ),
+                      const Divider(height: 1, indent: 56),
+                      _buildMenuItem(
+                        icon: Icons.feedback_outlined,
+                        title: '意见反馈',
+                        onTap: () => Get.toNamed(Routes.feedback),
                       ),
                       const Divider(height: 1, indent: 56),
                       if (AppConfig.isVipEnabled) ...[
@@ -335,7 +347,7 @@ class ProfilePage extends GetView<ProfileController> {
                     borderRadius: BorderRadius.circular(16),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
+                        color: Colors.black.withValues(alpha: 0.05),
                         blurRadius: 10,
                         offset: const Offset(0, 2),
                       ),
@@ -406,7 +418,7 @@ class ProfilePage extends GetView<ProfileController> {
               width: 40,
               height: 40,
               decoration: BoxDecoration(
-                color: (iconColor ?? const Color(0xFF6366F1)).withOpacity(0.1),
+                color: (iconColor ?? const Color(0xFF6366F1)).withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(10),
               ),
               child: Icon(
@@ -458,7 +470,7 @@ class ProfilePage extends GetView<ProfileController> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Text(

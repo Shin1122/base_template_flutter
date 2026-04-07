@@ -1,45 +1,47 @@
-/// 登录/注册页面
-/// 
-/// 【文件作用】
-/// 提供用户登录和注册功能的统一入口页面
-/// 支持表单验证、密码可见性切换、登录/注册模式切换
-/// 
-/// 【使用场景】
-/// - 用户首次使用应用时进行注册
-/// - 已注册用户登录应用
-/// - 作为应用的主要认证入口
-/// 
-/// 【设计理念】
-/// - 使用单一页面处理登录和注册两种场景
-/// - 通过状态切换动态显示不同的表单字段
-/// - 采用响应式UI，实时反馈用户操作
-/// - 表单验证提供即时反馈，提升用户体验
-/// 
-/// 【架构说明】
-/// 采用GetView模式，分离控制器和视图
-/// - AuthController: 处理业务逻辑和状态管理
-/// - LoginPage: 负责UI渲染和用户交互
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 路由跳转到登录页
-/// Get.toNamed(Routes.login);
-/// 
-/// // 替换当前页面为登录页
-/// Get.offAllNamed(Routes.login);
-/// ```
-/// 
-/// 【注意事项】
-/// - 登录成功后会清空导航栈并跳转到主页
-/// - 注册时会检查邮箱是否已被使用
-/// - 密码最少6位字符
-/// - 需要配合UserRepository使用
+// 登录/注册页面
+// 
+// 【文件作用】
+// 提供用户登录和注册功能的统一入口页面
+// 支持表单验证、密码可见性切换、登录/注册模式切换
+// 
+// 【使用场景】
+// - 用户首次使用应用时进行注册
+// - 已注册用户登录应用
+// - 作为应用的主要认证入口
+// 
+// 【设计理念】
+// - 使用单一页面处理登录和注册两种场景
+// - 通过状态切换动态显示不同的表单字段
+// - 采用响应式UI，实时反馈用户操作
+// - 表单验证提供即时反馈，提升用户体验
+// 
+// 【架构说明】
+// 采用GetView模式，分离控制器和视图
+// - AuthController: 处理业务逻辑和状态管理
+// - LoginPage: 负责UI渲染和用户交互
+// 
+// 【使用示例】
+// ```dart
+// // 路由跳转到登录页
+// Get.toNamed(Routes.login);
+// 
+// // 替换当前页面为登录页
+// Get.offAllNamed(Routes.login);
+// ```
+// 
+// 【注意事项】
+// - 登录成功后会清空导航栈并跳转到主页
+// - 注册时会检查邮箱是否已被使用
+// - 密码最少6位字符
+// - 需要配合UserRepository使用
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../core/constants/routes.dart';
 import '../../core/utils/extensions.dart';
 import '../../data/models/user_model.dart';
 import '../../data/repositories/user_repository.dart';
+import 'forgot_password_page.dart';
+import 'phone_login_page.dart';
 
 /// 认证控制器
 /// 
@@ -551,10 +553,31 @@ class LoginPage extends GetView<AuthController> {
                       onPressed: controller.submit,
                     )),
                 const SizedBox(height: 16),
-                Obx(() => _buildTextButton(
-                      text: controller.isLogin.value ? '没有账号？立即注册' : '已有账号？立即登录',
-                      onPressed: controller.toggleAuthMode,
-                    )),
+                Obx(() => controller.isLogin.value
+                    ? Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          _buildTextButton(
+                            text: '忘记密码？',
+                            onPressed: () => Get.to(() => const ForgotPasswordPage()),
+                          ),
+                          _buildTextButton(
+                            text: '验证码登录',
+                            onPressed: () => Get.to(() => const PhoneLoginPage()),
+                          ),
+                        ],
+                      )
+                    : _buildTextButton(
+                        text: '已有账号？立即登录',
+                        onPressed: controller.toggleAuthMode,
+                      )),
+                const SizedBox(height: 8),
+                Obx(() => controller.isLogin.value
+                    ? Container()
+                    : _buildTextButton(
+                        text: '没有账号？立即注册',
+                        onPressed: controller.toggleAuthMode,
+                      )),
               ],
             ),
           ),
@@ -607,7 +630,7 @@ class LoginPage extends GetView<AuthController> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -682,7 +705,7 @@ class LoginPage extends GetView<AuthController> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -765,7 +788,7 @@ class LoginPage extends GetView<AuthController> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF6366F1).withOpacity(0.3),
+            color: const Color(0xFF6366F1).withValues(alpha: 0.3),
             blurRadius: 12,
             offset: const Offset(0, 4),
           ),

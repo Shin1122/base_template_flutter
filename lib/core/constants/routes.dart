@@ -68,4 +68,46 @@ class Routes {
   /// 展示会员套餐和支付入口
   /// 支付功能需要自行接入
   static const String vip = '/vip';
+  
+  /// 忘记密码页
+  /// 
+  /// 密码重置页面
+  /// 通过手机验证码重置密码
+  static const String forgotPassword = '/forgot-password';
+  
+  /// 验证码登录页
+  /// 
+  /// 手机验证码登录页面
+  /// 未注册手机号自动创建账号
+  static const String phoneLogin = '/phone-login';
+  
+  /// 消息中心页
+  /// 
+  /// 消息列表页面
+  /// 展示系统消息、通知消息等
+  static const String message = '/message';
+  
+  /// 意见反馈页
+  /// 
+  /// 用户反馈页面
+  /// 支持功能建议和问题上报
+  static const String feedback = '/feedback';
+  
+  /// 工程化功能演示页
+  /// 
+  /// 展示工程化功能的使用方法
+  /// 包括网络监控、缓存、工具类等
+  static const String engineeringDemo = '/engineering-demo';
+  
+  /// 搜索页
+  /// 
+  /// 通用搜索页面
+  /// 支持自定义搜索逻辑
+  static const String search = '/search';
+  
+  /// WebView页面
+  /// 
+  /// 网页浏览页面
+  /// 支持加载网页内容
+  static const String webview = '/webview';
 }

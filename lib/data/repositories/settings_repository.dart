@@ -1,38 +1,38 @@
-/// 应用设置数据仓库
-/// 
-/// 【文件作用】
-/// 封装应用设置相关的数据库操作
-/// 管理主题、语言、通知等设置项
-/// 
-/// 【设计理念】
-/// - Repository模式，隔离数据访问层
-/// - 单例模式，确保设置唯一性
-/// - 提供便捷的设置修改方法
-/// 
-/// 【使用场景】
-/// - 主题切换
-/// - 语言设置
-/// - 首次启动判断
-/// - 通知管理
-/// 
-/// 【注意事项】
-/// - 所有操作都是异步的
-/// - 修改设置后会自动保存
-/// - 建议在Controller中调用
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 在Controller中使用
-/// class SettingsController extends GetxController {
-///   final SettingsRepository _settingsRepository = SettingsRepository();
-///   
-///   Future<void> toggleDarkMode() async {
-///     final settings = await _settingsRepository.getSettings();
-///     await _settingsRepository.setDarkMode(!(settings?.isDarkMode ?? false));
-///   }
-/// }
-/// ```
-import 'package:isar/isar.dart';
+// 应用设置数据仓库
+// 
+// 【文件作用】
+// 封装应用设置相关的数据库操作
+// 管理主题、语言、通知等设置项
+// 
+// 【设计理念】
+// - Repository模式，隔离数据访问层
+// - 单例模式，确保设置唯一性
+// - 提供便捷的设置修改方法
+// 
+// 【使用场景】
+// - 主题切换
+// - 语言设置
+// - 首次启动判断
+// - 通知管理
+// 
+// 【注意事项】
+// - 所有操作都是异步的
+// - 修改设置后会自动保存
+// - 建议在Controller中调用
+// 
+// 【使用示例】
+// ```dart
+// // 在Controller中使用
+// class SettingsController extends GetxController {
+//   final SettingsRepository _settingsRepository = SettingsRepository();
+//   
+//   Future<void> toggleDarkMode() async {
+//     final settings = await _settingsRepository.getSettings();
+//     await _settingsRepository.setDarkMode(!(settings?.isDarkMode ?? false));
+//   }
+// }
+// ```
+import 'package:isar_community/isar.dart';
 import '../models/app_setting_model.dart';
 import '../../core/services/isar_service.dart';
 

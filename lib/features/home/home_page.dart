@@ -1,53 +1,53 @@
-/// 主页
-/// 
-/// 【文件作用】
-/// 应用主页面，作为用户登录后的主要入口
-/// 包含底部Tab导航，集成多个子页面
-/// 
-/// 【使用场景】
-/// - 用户登录成功后的默认页面
-/// - 应用的核心功能入口
-/// - 展示用户常用功能和信息
-/// 
-/// 【设计理念】
-/// - 使用Cupertino风格的TabBar，符合iOS设计规范
-/// - 采用Material风格的页面内容，便于Android适配
-/// - Tailwind风格的UI设计，现代简洁
-/// - 模块化设计，每个Tab页面独立管理
-/// 
-/// 【架构说明】
-/// - HomeController: 管理Tab切换和页面列表
-/// - HomePage: 主页面容器，包含TabBar
-/// - HomePageContent: 首页内容页面
-/// - ProfilePage: 个人中心页面
-/// - SettingsPage: 设置页面
-/// 
-/// 【页面结构】
-/// ```
-/// HomePage (CupertinoTabScaffold)
-/// ├── TabBar (底部导航栏)
-/// │   ├── 首页
-/// │   ├── 我的
-/// │   └── 设置
-/// └── TabContent (页面内容)
-///     ├── HomePageContent
-///     ├── ProfilePage
-///     └── SettingsPage
-/// ```
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 路由跳转到主页
-/// Get.offAllNamed(Routes.home);
-/// 
-/// // 清空导航栈并跳转（登录成功后）
-/// Get.offAllNamed(Routes.home);
-/// ```
-/// 
-/// 【注意事项】
-/// - TabBar使用Cupertino风格，与Material风格混用
-/// - 每个Tab页面独立维护状态
-/// - VIP功能可通过AppConfig.isVipEnabled控制显示
+// 主页
+// 
+// 【文件作用】
+// 应用主页面，作为用户登录后的主要入口
+// 包含底部Tab导航，集成多个子页面
+// 
+// 【使用场景】
+// - 用户登录成功后的默认页面
+// - 应用的核心功能入口
+// - 展示用户常用功能和信息
+// 
+// 【设计理念】
+// - 使用Cupertino风格的TabBar，符合iOS设计规范
+// - 采用Material风格的页面内容，便于Android适配
+// - Tailwind风格的UI设计，现代简洁
+// - 模块化设计，每个Tab页面独立管理
+// 
+// 【架构说明】
+// - HomeController: 管理Tab切换和页面列表
+// - HomePage: 主页面容器，包含TabBar
+// - HomePageContent: 首页内容页面
+// - ProfilePage: 个人中心页面
+// - SettingsPage: 设置页面
+// 
+// 【页面结构】
+// ```
+// HomePage (CupertinoTabScaffold)
+// ├── TabBar (底部导航栏)
+// │   ├── 首页
+// │   ├── 我的
+// │   └── 设置
+// └── TabContent (页面内容)
+//     ├── HomePageContent
+//     ├── ProfilePage
+//     └── SettingsPage
+// ```
+// 
+// 【使用示例】
+// ```dart
+// // 路由跳转到主页
+// Get.offAllNamed(Routes.home);
+// 
+// // 清空导航栈并跳转（登录成功后）
+// Get.offAllNamed(Routes.home);
+// ```
+// 
+// 【注意事项】
+// - TabBar使用Cupertino风格，与Material风格混用
+// - 每个Tab页面独立维护状态
+// - VIP功能可通过AppConfig.isVipEnabled控制显示
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -55,6 +55,8 @@ import '../../core/constants/routes.dart';
 import '../../core/constants/app_config.dart';
 import '../profile/profile_page.dart';
 import '../settings/settings_page.dart';
+import '../demo/demo_page.dart';
+import '../../extensions/developer_tools/debug_panel/debug_panel_service.dart';
 
 /// 主页控制器
 /// 
@@ -442,7 +444,7 @@ class HomePageContent extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: const Color(0xFF6366F1).withOpacity(0.3),
+                      color: const Color(0xFF6366F1).withValues(alpha: 0.3),
                       blurRadius: 12,
                       offset: const Offset(0, 4),
                     ),
@@ -516,6 +518,30 @@ class HomePageContent extends StatelessWidget {
                   ),
                 ],
               ),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(
+                    child: _buildQuickAction(
+                      icon: CupertinoIcons.lab_flask,
+                      title: '组件演示',
+                      color: const Color(0xFF6366F1),
+                      onTap: () => Get.to(() => const DemoPage()),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _buildQuickAction(
+                      icon: CupertinoIcons.antenna_radiowaves_left_right,
+                      title: '调试面板',
+                      color: const Color(0xFF8B5CF6),
+                      onTap: () => DebugPanelService.show(),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(child: Container()),
+                ],
+              ),
               const SizedBox(height: 24),
               const Text(
                 '最近动态',
@@ -534,7 +560,7 @@ class HomePageContent extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 2),
                     ),
@@ -607,7 +633,7 @@ class HomePageContent extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 10,
             offset: const Offset(0, 2),
           ),
@@ -624,7 +650,7 @@ class HomePageContent extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: color.withOpacity(0.1),
+                  color: color.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Icon(icon, color: color, size: 24),
