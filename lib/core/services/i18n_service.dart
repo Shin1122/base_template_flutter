@@ -57,11 +57,9 @@
 
 library;
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'storage_service.dart';
-import '../i18n/index.dart';
 
 class I18nService extends GetxService {
   static I18nService get to => Get.find();
@@ -172,5 +170,53 @@ class I18nService extends GetxService {
       'nl': 'Nederlands',
     };
     return names[locale.languageCode] ?? locale.languageCode;
+  }
+  
+  String get currentLanguageName => getLanguageName(currentLocale.value);
+  
+  List<Map<String, String>> get supportedLanguages {
+    return supportedLocales.map((locale) {
+      return {
+        'code': '${locale.languageCode}_${locale.countryCode ?? ''}',
+        'name': getLanguageName(locale),
+        'locale': locale.toString(),
+      };
+    }).toList();
+  }
+  
+  bool isLanguageSupported(String languageCode) {
+    return supportedLocales.any((locale) => locale.languageCode == languageCode);
+  }
+  
+  Locale? findBestLocale(Locale deviceLocale) {
+    for (final locale in supportedLocales) {
+      if (locale.languageCode == deviceLocale.languageCode &&
+          (locale.countryCode == deviceLocale.countryCode || locale.countryCode == null)) {
+        return locale;
+      }
+    }
+    for (final locale in supportedLocales) {
+      if (locale.languageCode == deviceLocale.languageCode) {
+        return locale;
+      }
+    }
+    return null;
+  }
+  
+  void setLocaleByCode(String languageCode, [String? countryCode]) {
+    final locale = Locale(languageCode, countryCode ?? '');
+    setLocale(locale);
+  }
+  
+  void setLocaleByLanguageCode(String languageCode) {
+    final supported = supportedLocales.firstWhere(
+      (locale) => locale.languageCode == languageCode,
+      orElse: () => supportedLocales.first,
+    );
+    setLocale(supported);
+  }
+  
+  void resetToDefault() {
+    setLocale(const Locale('zh', 'CN'));
   }
 }

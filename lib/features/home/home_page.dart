@@ -1,673 +1,291 @@
-// 主页
-// 
-// 【文件作用】
-// 应用主页面，作为用户登录后的主要入口
-// 包含底部Tab导航，集成多个子页面
-// 
-// 【使用场景】
-// - 用户登录成功后的默认页面
-// - 应用的核心功能入口
-// - 展示用户常用功能和信息
-// 
-// 【设计理念】
-// - 使用Cupertino风格的TabBar，符合iOS设计规范
-// - 采用Material风格的页面内容，便于Android适配
-// - Tailwind风格的UI设计，现代简洁
-// - 模块化设计，每个Tab页面独立管理
-// 
-// 【架构说明】
-// - HomeController: 管理Tab切换和页面列表
-// - HomePage: 主页面容器，包含TabBar
-// - HomePageContent: 首页内容页面
-// - ProfilePage: 个人中心页面
-// - SettingsPage: 设置页面
-// 
-// 【页面结构】
-// ```
-// HomePage (CupertinoTabScaffold)
-// ├── TabBar (底部导航栏)
-// │   ├── 首页
-// │   ├── 我的
-// │   └── 设置
-// └── TabContent (页面内容)
-//     ├── HomePageContent
-//     ├── ProfilePage
-//     └── SettingsPage
-// ```
-// 
-// 【使用示例】
-// ```dart
-// // 路由跳转到主页
-// Get.offAllNamed(Routes.home);
-// 
-// // 清空导航栈并跳转（登录成功后）
-// Get.offAllNamed(Routes.home);
-// ```
-// 
-// 【注意事项】
-// - TabBar使用Cupertino风格，与Material风格混用
-// - 每个Tab页面独立维护状态
-// - VIP功能可通过AppConfig.isVipEnabled控制显示
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../core/constants/routes.dart';
-import '../../core/constants/app_config.dart';
-import '../profile/profile_page.dart';
-import '../settings/settings_page.dart';
-import '../demo/demo_page.dart';
 import '../../extensions/developer_tools/debug_panel/debug_panel_service.dart';
+import '../demo/media_demo_page.dart';
+import '../demo/device_hardware_demo_page.dart';
+import '../demo/service_demo_page.dart';
+import '../demo/i18n_demo_page.dart';
+import '../demo/other_demo_page.dart';
 
-/// 主页控制器
-/// 
-/// 【作用】
-/// 管理主页的Tab切换和页面状态
-/// 
-/// 【职责】
-/// - 管理当前选中的Tab索引
-/// - 维护Tab页面列表
-/// - 处理Tab切换逻辑
-/// 
-/// 【状态管理】
-/// - currentIndex: 当前选中的Tab索引
-/// - pages: Tab页面列表
-/// 
-/// 【生命周期】
-/// - onInit: 初始化Tab页面列表
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 在页面中使用
-/// class HomePage extends GetView<HomeController> {
-///   @override
-///   Widget build(BuildContext context) {
-///     return Obx(() => Text('当前Tab: ${controller.currentIndex.value}'));
-///   }
-/// }
-/// ```
 class HomeController extends GetxController {
-  /// 当前Tab索引
-  /// 
-  /// 【作用】
-  /// 记录当前选中的Tab索引
-  /// 
-  /// 【值范围】
-  /// - 0: 首页
-  /// - 1: 我的
-  /// - 2: 设置
-  /// 
-  /// 【响应式】
-  /// 使用.obs实现响应式，Tab切换时自动更新UI
   final currentIndex = 0.obs;
 
-  /// Tab页面列表
-  /// 
-  /// 【作用】
-  /// 存储所有Tab对应的页面Widget
-  /// 
-  /// 【初始化时机】
-  /// 在onInit中调用_initPages()初始化
-  /// 
-  /// 【页面顺序】
-  /// 与tabItems的顺序一一对应
-  final pages = <Widget>[];
-
-  /// 初始化生命周期
-  /// 
-  /// 【作用】
-  /// 在控制器创建时初始化Tab页面
-  /// 
-  /// 【调用时机】
-  /// 控制器被Get.put()或Get.lazyPut()创建时
-  @override
-  void onInit() {
-    super.onInit();
-    _initPages();
-  }
-
-  /// 初始化Tab页面
-  /// 
-  /// 【作用】
-  /// 创建并添加所有Tab页面到列表
-  /// 
-  /// 【页面列表】
-  /// 1. HomePageContent - 首页内容
-  /// 2. ProfilePage - 个人中心
-  /// 3. SettingsPage - 设置
-  /// 
-  /// 【注意事项】
-  /// - 页面顺序必须与tabItems顺序一致
-  /// - 使用const优化性能
-  void _initPages() {
-    pages.addAll([
-      const HomePageContent(),
-      const ProfilePage(),
-      const SettingsPage(),
-    ]);
-  }
-
-  /// 切换Tab页面
-  /// 
-  /// 【作用】
-  /// 更新当前选中的Tab索引
-  /// 
-  /// 【参数】
-  /// - index: 目标Tab索引
-  /// 
-  /// 【效果】
-  /// - 更新currentIndex的值
-  /// - 触发UI响应式更新
-  /// - CupertinoTabScaffold自动切换页面
-  /// 
-  /// 【使用示例】
-  /// ```dart
-  /// // 切换到第二个Tab
-  /// controller.changePage(1);
-  /// ```
   void changePage(int index) {
     currentIndex.value = index;
   }
 }
 
-/// Tab项配置
-/// 
-/// 【作用】
-/// 定义单个Tab的配置信息
-/// 
-/// 【属性】
-/// - icon: 未选中状态的图标
-/// - activeIcon: 选中状态的图标
-/// - label: Tab标签文字
-/// 
-/// 【使用场景】
-/// 用于构建CupertinoTabBar的BottomNavigationBarItem
-/// 
-/// 【设计规范】
-/// - 使用CupertinoIcons保持iOS风格
-/// - 图标和文字要简洁明了
-/// - 选中/未选中状态使用不同图标增强视觉反馈
-class TabItem {
-  /// 未选中状态的图标
-  final IconData icon;
-  
-  /// 选中状态的图标
-  final IconData activeIcon;
-  
-  /// Tab标签文字
-  final String label;
-
-  /// 构造函数
-  /// 
-  /// 【参数】
-  /// - icon: 未选中图标
-  /// - activeIcon: 选中图标
-  /// - label: 标签文字
-  const TabItem({
-    required this.icon,
-    required this.activeIcon,
-    required this.label,
-  });
-}
-
-/// Tab配置列表
-/// 
-/// 【作用】
-/// 定义应用底部导航栏的所有Tab项
-/// 
-/// 【配置项】
-/// 1. 首页 - house图标
-/// 2. 我的 - person图标
-/// 3. 设置 - settings图标
-/// 
-/// 【注意事项】
-/// - 顺序必须与pages列表一致
-/// - 使用const优化性能
-/// - 图标使用Cupertino风格
-const List<TabItem> tabItems = [
-  TabItem(
-    icon: CupertinoIcons.house,
-    activeIcon: CupertinoIcons.house_fill,
-    label: '首页',
-  ),
-  TabItem(
-    icon: CupertinoIcons.person,
-    activeIcon: CupertinoIcons.person_fill,
-    label: '我的',
-  ),
-  TabItem(
-    icon: CupertinoIcons.settings,
-    activeIcon: CupertinoIcons.settings_solid,
-    label: '设置',
-  ),
-];
-
-/// 主页视图
-/// 
-/// 【作用】
-/// 渲染主页UI，包含底部Tab导航
-/// 
-/// 【设计风格】
-/// - Cupertino风格的TabBar（iOS风格）
-/// - 支持Tab切换动画
-/// - 保持页面状态
-/// 
-/// 【组件结构】
-/// CupertinoTabScaffold
-/// ├── CupertinoTabBar (底部导航)
-/// └── tabBuilder (页面构建器)
-/// 
-/// 【状态管理】
-/// 使用GetView<HomeController>自动获取控制器
-/// 使用Obx包裹需要响应式更新的部分
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 在路由中使用
-/// GetPage(
-///   name: Routes.home,
-///   page: () => const HomePage(),
-///   binding: BindingsBuilder(() {
-///     Get.lazyPut(() => HomeController());
-///   }),
-/// )
-/// ```
 class HomePage extends GetView<HomeController> {
-  /// 构造函数
-  /// 
-  /// 【参数】
-  /// - key: Widget的标识key（可选）
   const HomePage({super.key});
 
-  /// 构建UI
-  /// 
-  /// 【作用】
-  /// 构建主页的完整UI
-  /// 
-  /// 【布局结构】
-  /// CupertinoTabScaffold
-  /// ├── CupertinoTabBar (底部导航栏)
-  /// │   └── BottomNavigationBarItem[] (导航项)
-  /// └── tabBuilder (页面内容构建器)
-  /// 
-  /// 【特性】
-  /// - 支持Tab切换
-  /// - 保持页面状态
-  /// - iOS风格的导航栏
   @override
   Widget build(BuildContext context) {
     return Obx(() => CupertinoTabScaffold(
           tabBar: CupertinoTabBar(
-            items: tabItems
-                .map((item) => BottomNavigationBarItem(
-                      icon: Icon(item.icon),
-                      activeIcon: Icon(item.activeIcon),
-                      label: item.label,
-                    ))
-                .toList(),
+            items: const [
+              BottomNavigationBarItem(
+                icon: Icon(CupertinoIcons.house),
+                activeIcon: Icon(CupertinoIcons.house_fill),
+                label: '首页',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(CupertinoIcons.person),
+                activeIcon: Icon(CupertinoIcons.person_fill),
+                label: '我的',
+              ),
+              BottomNavigationBarItem(
+                icon: Icon(CupertinoIcons.settings),
+                activeIcon: Icon(CupertinoIcons.settings_solid),
+                label: '设置',
+              ),
+            ],
             currentIndex: controller.currentIndex.value,
             onTap: controller.changePage,
           ),
           tabBuilder: (context, index) {
-            return controller.pages[index];
+            switch (index) {
+              case 0:
+                return const DemoHomePage();
+              case 1:
+                return const _EmptyTabPage(title: '我的');
+              case 2:
+                return const _EmptyTabPage(title: '设置');
+              default:
+                return const DemoHomePage();
+            }
           },
         ));
   }
 }
 
-/// 首页内容视图
-/// 
-/// 【作用】
-/// 渲染首页的具体内容
-/// 
-/// 【设计风格】
-/// - Tailwind风格的现代UI
-/// - 卡片式布局
-/// - 渐变色装饰
-/// 
-/// 【内容模块】
-/// 1. 欢迎区域 - 问候语和VIP入口
-/// 2. 推广Banner - 新用户优惠
-/// 3. 快速操作 - 常用功能入口
-/// 4. 最近动态 - 用户活动记录
-/// 
-/// 【组件结构】
-/// Scaffold
-/// └── SafeArea
-///     └── SingleChildScrollView
-///         ├── 欢迎区域
-///         ├── 推广Banner
-///         ├── 快速操作
-///         └── 最近动态
-/// 
-/// 【使用示例】
-/// ```dart
-/// // 作为Tab页面使用
-/// const HomePageContent()
-/// ```
-class HomePageContent extends StatelessWidget {
-  /// 构造函数
-  /// 
-  /// 【参数】
-  /// - key: Widget的标识key（可选）
-  const HomePageContent({super.key});
+class _EmptyTabPage extends StatelessWidget {
+  final String title;
+  const _EmptyTabPage({required this.title});
 
-  /// 构建UI
-  /// 
-  /// 【作用】
-  /// 构建首页内容的完整UI
-  /// 
-  /// 【布局结构】
-  /// Scaffold
-  /// └── SafeArea
-  ///     └── SingleChildScrollView
-  ///         ├── 欢迎区域（问候语 + VIP按钮）
-  ///         ├── 推广Banner（渐变卡片）
-  ///         ├── 快速操作（三列网格）
-  ///         └── 最近动态（空状态）
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF5F5F5),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        '欢迎回来 👋',
-                        style: TextStyle(
-                          fontSize: 24,
-                          fontWeight: FontWeight.bold,
-                          color: Color(0xFF1F2937),
-                        ),
-                      ),
-                      SizedBox(height: 4),
-                      Text(
-                        '今天想做些什么？',
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: Color(0xFF6B7280),
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (AppConfig.isVipEnabled)
-                    Container(
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF6366F1),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Material(
-                        color: Colors.transparent,
-                        child: InkWell(
-                          onTap: () => Get.toNamed(Routes.vip),
-                          borderRadius: BorderRadius.circular(12),
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-                            child: Row(
-                              children: [
-                                Icon(CupertinoIcons.star_fill, color: Colors.white, size: 18),
-                                SizedBox(width: 8),
-                                Text(
-                                  'VIP',
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              const SizedBox(height: 24),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  gradient: const LinearGradient(
-                    colors: [Color(0xFF6366F1), Color(0xFF8B5CF6)],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  borderRadius: BorderRadius.circular(16),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF6366F1).withValues(alpha: 0.3),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: const Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      CupertinoIcons.gift,
-                      color: Colors.white,
-                      size: 32,
-                    ),
-                    SizedBox(height: 12),
-                    Text(
-                      '新用户专享',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      '注册即送7天VIP会员体验',
-                      style: TextStyle(
-                        color: Colors.white70,
-                        fontSize: 14,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 24),
-              const Text(
-                '快速操作',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF1F2937),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(
-                    child: _buildQuickAction(
-                      icon: CupertinoIcons.doc_text,
-                      title: '文档',
-                      color: const Color(0xFF10B981),
-                      onTap: () {},
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _buildQuickAction(
-                      icon: CupertinoIcons.photo,
-                      title: '相册',
-                      color: const Color(0xFFF59E0B),
-                      onTap: () {},
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _buildQuickAction(
-                      icon: CupertinoIcons.music_albums,
-                      title: '音乐',
-                      color: const Color(0xFFEF4444),
-                      onTap: () {},
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Expanded(
-                    child: _buildQuickAction(
-                      icon: CupertinoIcons.lab_flask,
-                      title: '组件演示',
-                      color: const Color(0xFF6366F1),
-                      onTap: () => Get.to(() => const DemoPage()),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _buildQuickAction(
-                      icon: CupertinoIcons.antenna_radiowaves_left_right,
-                      title: '调试面板',
-                      color: const Color(0xFF8B5CF6),
-                      onTap: () => DebugPanelService.show(),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(child: Container()),
-                ],
-              ),
-              const SizedBox(height: 24),
-              const Text(
-                '最近动态',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: Color(0xFF1F2937),
-                ),
-              ),
-              const SizedBox(height: 16),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
-                      blurRadius: 10,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: const Column(
-                  children: [
-                    Icon(
-                      CupertinoIcons.clock,
-                      size: 48,
-                      color: Color(0xFF9CA3AF),
-                    ),
-                    SizedBox(height: 12),
-                    Text(
-                      '暂无动态',
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Color(0xFF6B7280),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+      appBar: AppBar(title: Text(title)),
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(CupertinoIcons.doc_text, size: 48, color: Theme.of(context).disabledColor),
+            const SizedBox(height: 16),
+            Text('暂无内容', style: Theme.of(context).textTheme.bodyLarge),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+class DemoHomePage extends StatelessWidget {
+  const DemoHomePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Base Template Demo')),
+      body: ListView(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        children: [
+          _buildSection(context, '媒体功能', [
+            _DemoItem(
+              icon: CupertinoIcons.camera,
+              title: '相机 / 视频',
+              subtitle: '拍照、录像、前后切换、闪光灯',
+              page: () => const MediaDemoPage(initialTab: 0),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.mic,
+              title: '录音',
+              subtitle: '录制、暂停、恢复、格式选择',
+              page: () => const MediaDemoPage(initialTab: 1),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.music_note,
+              title: '音频播放',
+              subtitle: '播放、暂停、进度、音量',
+              page: () => const MediaDemoPage(initialTab: 2),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.play_rectangle,
+              title: '视频播放',
+              subtitle: '网络视频、本地视频、控制',
+              page: () => const MediaDemoPage(initialTab: 3),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.photo,
+              title: '图片查看',
+              subtitle: '缩放、滑动浏览、全屏',
+              page: () => const MediaDemoPage(initialTab: 4),
+            ),
+          ]),
+          _buildSection(context, '设备硬件', [
+            _DemoItem(
+              icon: CupertinoIcons.qrcode_viewfinder,
+              title: '二维码扫描',
+              subtitle: '扫码、条形码、手电筒',
+              page: () => const DeviceHardwareDemoPage(initialTab: 0),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.bluetooth,
+              title: '蓝牙',
+              subtitle: '扫描、连接、设备管理',
+              page: () => const DeviceHardwareDemoPage(initialTab: 1),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.lock_shield,
+              title: '生物识别',
+              subtitle: '指纹、面容认证',
+              page: () => const DeviceHardwareDemoPage(initialTab: 2),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.photo_on_rectangle,
+              title: '媒体选择器',
+              subtitle: '相册选择、拍照、裁剪',
+              page: () => const DeviceHardwareDemoPage(initialTab: 3),
+            ),
+          ]),
+          _buildSection(context, '基础服务', [
+            _DemoItem(
+              icon: CupertinoIcons.wifi,
+              title: '网络状态',
+              subtitle: '在线/离线监控、连接类型',
+              page: () => const ServiceDemoPage(initialTab: 0),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.archivebox,
+              title: '缓存服务',
+              subtitle: '读写缓存、过期管理',
+              page: () => const ServiceDemoPage(initialTab: 1),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.shield,
+              title: '权限服务',
+              subtitle: '相机、存储、位置等权限',
+              page: () => const ServiceDemoPage(initialTab: 2),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.globe,
+              title: '国际化',
+              subtitle: '25种语言切换、实时翻译',
+              page: () => const I18nDemoPage(),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.wrench,
+              title: '工具类',
+              subtitle: '日期格式化、加密、校验',
+              page: () => const ServiceDemoPage(initialTab: 3),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.paintbrush,
+              title: '主题切换',
+              subtitle: '亮色/暗色主题',
+              page: () => const ServiceDemoPage(initialTab: 4),
+            ),
+          ]),
+          _buildSection(context, '其他功能', [
+            _DemoItem(
+              icon: CupertinoIcons.share,
+              title: '分享',
+              subtitle: '系统分享、微信、QQ',
+              page: () => const OtherDemoPage(initialTab: 0),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.qrcode,
+              title: '二维码生成',
+              subtitle: '自定义颜色、Logo、容错',
+              page: () => const OtherDemoPage(initialTab: 1),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.arrow_down_doc,
+              title: '文件下载',
+              subtitle: '断点续传、进度、并发',
+              page: () => const OtherDemoPage(initialTab: 2),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.arrow_down_circle,
+              title: '图片压缩',
+              subtitle: '质量压缩、尺寸压缩',
+              page: () => const OtherDemoPage(initialTab: 3),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.doc_richtext,
+              title: 'PDF 查看',
+              subtitle: '本地/网络PDF预览',
+              page: () => const OtherDemoPage(initialTab: 4),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.location,
+              title: '定位 / 地图',
+              subtitle: 'GPS定位、逆地理编码',
+              page: () => const OtherDemoPage(initialTab: 5),
+            ),
+            _DemoItem(
+              icon: CupertinoIcons.bell,
+              title: '推送通知',
+              subtitle: '远程推送、本地通知',
+              page: () => const OtherDemoPage(initialTab: 6),
+            ),
+          ]),
+          _buildSection(context, '调试', [
+            _DemoItem(
+              icon: CupertinoIcons.antenna_radiowaves_left_right,
+              title: '调试面板',
+              subtitle: '网络日志、性能监控',
+              page: null,
+              onTap: () => DebugPanelService.show(),
+            ),
+          ]),
+        ],
       ),
     );
   }
 
-  /// 构建快速操作按钮
-  /// 
-  /// 【作用】
-  /// 创建快速操作入口按钮
-  /// 
-  /// 【参数】
-  /// - icon: 图标
-  /// - title: 标题
-  /// - color: 主题色
-  /// - onTap: 点击回调（可选）
-  /// 
-  /// 【返回值】
-  /// 返回一个Container包裹的Material按钮
-  /// 
-  /// 【样式特点】
-  /// - 白色背景卡片
-  /// - 彩色图标背景
-  /// - 圆角和阴影
-  /// - 点击水波纹效果
-  /// 
-  /// 【使用示例】
-  /// ```dart
-  /// _buildQuickAction(
-  ///   icon: Icons.photo,
-  ///   title: '相册',
-  ///   color: Colors.orange,
-  ///   onTap: () => print('打开相册'),
-  /// )
-  /// ```
-  Widget _buildQuickAction({
-    required IconData icon,
-    required String title,
-    required Color color,
-    VoidCallback? onTap,
-  }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 20),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(16),
-          child: Column(
-            children: [
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(12),
+  Widget _buildSection(BuildContext context, String title, List<_DemoItem> items) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+          child: Text(
+            title,
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                  color: Theme.of(context).disabledColor,
                 ),
-                child: Icon(icon, color: color, size: 24),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                  color: Color(0xFF1F2937),
-                ),
-              ),
-            ],
           ),
         ),
-      ),
+        ...items.map((item) => _buildDemoItem(context, item)),
+      ],
     );
   }
+
+  Widget _buildDemoItem(BuildContext context, _DemoItem item) {
+    return ListTile(
+      leading: Icon(item.icon),
+      title: Text(item.title),
+      subtitle: Text(item.subtitle, style: Theme.of(context).textTheme.bodySmall),
+      trailing: const Icon(CupertinoIcons.chevron_right, size: 16),
+      onTap: item.onTap ?? () => Get.to(item.page!),
+    );
+  }
+}
+
+class _DemoItem {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final Widget Function()? page;
+  final VoidCallback? onTap;
+
+  const _DemoItem({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    this.page,
+    this.onTap,
+  });
 }
